@@ -1,7 +1,8 @@
-"""Turn the SpiceStack legal markdown into pages on the Labuyo studio site.
+"""Build the pricing, terms, privacy and refund pages of the Labuyo studio site.
 
-Source: apollo-exporter/docs/terms-of-service.md and privacy-policy.md. Run after editing
-either file or the header/style of index.html: python3 tools/build_legal.py
+Sources: tools/pricing-body.html, and terms-of-service.md, privacy-policy.md and
+refund-policy.md in apollo-exporter/docs. The header, footer and style come from index.html.
+Run after editing any of them: python3 tools/build_legal.py
 """
 import html
 import os
@@ -10,21 +11,57 @@ import re
 HOME = os.path.expanduser('~')
 SITE = HOME + '/Documents/Github/labuyo-site'
 DOCS = HOME + '/Documents/Github/apollo-exporter/docs'
-LINKS = ' · <a href="/terms/">Terms</a> · <a href="/privacy/">Privacy</a>'
+
+DOC_STYLE = '''  .doc { background: #fff; border: 1px solid var(--line); border-radius: 16px;
+    padding: 32px; margin: 8px 0 48px; overflow-wrap: break-word; }
+  .doc h1 { margin: 0 0 4px; font-size: 30px; letter-spacing: -0.5px; line-height: 1.2; }
+  .doc h2 { font-size: 19px; margin: 28px 0 8px; }
+  .doc li { margin: 6px 0; }
+'''
+
+PRICING_STYLE = '''  .price-hero { padding: 40px 0 72px; }
+  .price-hero h1 { font-size: 46px; max-width: 720px; }
+  .plans.three { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: none; }
+  .plan h2 { margin: 0 0 6px; font-size: 18px; display: flex; align-items: center; gap: 8px; }
+  .plan .plan-for { color: var(--muted); margin: 6px 0 18px; }
+  .plan .button { display: block; text-align: center; }
+  .plan ul.checks { list-style: none; padding: 0; margin: 20px 0 0; color: var(--ink); }
+  .chip.save { background: #DCFCE7; color: #166534; }
+  .benefits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .benefit { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
+  .benefit h3 { margin: 0 0 6px; font-size: 18px; }
+  .benefit p { margin: 0; color: var(--muted); }
+  .compare { width: 100%; border-collapse: collapse; }
+  .compare th, .compare td { text-align: left; padding: 14px 12px; border-bottom: 1px solid var(--line); }
+  .compare tbody th { font-weight: 500; }
+  .faq { max-width: 760px; }
+  .faq details { background: #fff; border: 1px solid var(--line); border-radius: 12px;
+    padding: 16px 20px; margin-bottom: 10px; }
+  .faq summary { font-weight: 600; cursor: pointer; }
+  .faq p { margin: 10px 0 0; color: var(--muted); }
+  @media (max-width: 860px) {
+    .price-hero { padding: 24px 0 48px; }
+    .price-hero h1 { font-size: 36px; }
+    .plans.three, .benefits { grid-template-columns: minmax(0, 1fr); }
+    .compare th, .compare td { padding: 12px 6px; font-size: 14px; }
+  }
+'''
 
 
 def inline(text):
     text = html.escape(text, quote=False)
     text = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', text)
+    text = re.sub(r'https://[^\s<]+[^\s<.,;]', r'<a href="\g<0>">\g<0></a>', text)
     text = text.replace('support@labuyo.app',
                         '<a href="mailto:support@labuyo.app">support@labuyo.app</a>')
-    text = text.replace('labuyo.app/privacy', '<a href="/privacy/">labuyo.app/privacy</a>')
-    return text
+    text = text.replace('+971 52 155 9650', '<a href="tel:+971521559650">+971 52 155 9650</a>')
+    return re.sub(r'labuyo\.app/(privacy|pricing|refunds)',
+                  r'<a href="/\1/">labuyo.app/\1</a>', text)
 
 
 def convert(md):
     out = []
-    for block in md.strip().split('\n\n'):
+    for block in re.split(r'\n{2,}', md.strip()):
         lines = block.split('\n')
         if block.startswith('# '):
             continue
@@ -39,54 +76,67 @@ def convert(md):
                     items[-1] += ' ' + line.strip()
             out.append('<ul>' + ''.join('<li>%s</li>' % inline(i) for i in items) + '</ul>')
         elif block.startswith('Noel Manalungsung, trading as Labuyo\n'):
-            out.append('<p>' + '<br>'.join(inline(l) for l in lines) + '</p>')
+            out.append('<p>' + '<br>'.join(inline(line) for line in lines) + '</p>')
         else:
-            out.append('<p>%s</p>' % inline(' '.join(l.strip() for l in lines)))
+            out.append('<p>%s</p>' % inline(' '.join(line.strip() for line in lines)))
     return '\n'.join(out)
 
 
-def main():
-    index_path = SITE + '/index.html'
-    template = open(index_path).read()
-    style = template[template.index('<style>'):template.index('</style>') + 8]
-    extra = ('  .doc { background: #fff; border: 1px solid var(--line); border-radius: 16px;\n'
-             '    padding: 32px; margin: 8px 0 48px; }\n'
-             '  .doc h1 { margin: 0 0 4px; font-size: 30px; letter-spacing: -0.5px; }\n'
-             '  .doc h2 { font-size: 19px; margin: 28px 0 8px; }\n</style>')
-    style = style.replace('</style>', extra)
-    header = template[template.index('<header'):template.index('</header>') + 9]
-    pages = [('privacy-policy.md', 'privacy', 'SpiceStack privacy policy'),
-             ('terms-of-service.md', 'terms', 'SpiceStack Terms of Service')]
-    for source, folder, title in pages:
-        body = convert(open(DOCS + '/' + source).read())
-        page = f'''<!doctype html>
+def between(text, start, end):
+    first = text.index(start)
+    return text[first:text.index(end, first) + len(end)]
+
+
+def write_page(template, folder, title, description, extra_style, main_html):
+    style = between(template, '<style>', '</style>').replace('</style>', extra_style + '</style>')
+    page = f'''<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} · Labuyo</title>
+<meta name="description" content="{description}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 {style}
 </head>
 <body>
-{header}
-<main class="wrap" style="background:var(--ground);border-radius:20px;padding-top:24px;padding-bottom:8px">
-<article class="doc">
-<h1>{title}</h1>
-{body}
-</article>
-</main>
-<footer class="wrap">
-  Labuyo · <a href="mailto:support@labuyo.app">support@labuyo.app</a>{LINKS}
-</footer>
+{between(template, '<header>', '</header>')}
+{main_html.strip()}
+{between(template, '<footer>', '</footer>')}
 </body>
 </html>
 '''
-        os.makedirs(SITE + '/' + folder, exist_ok=True)
-        open(SITE + '/' + folder + '/index.html', 'w').write(page)
-    plain = 'Labuyo · <a href="mailto:support@labuyo.app">support@labuyo.app</a>\n'
-    if plain in template:
-        open(index_path, 'w').write(template.replace(plain, plain[:-1] + LINKS + '\n'))
+    os.makedirs(f'{SITE}/{folder}', exist_ok=True)
+    with open(f'{SITE}/{folder}/index.html', 'w') as out:
+        out.write(page)
 
 
-main()
+def read(path):
+    with open(path) as source:
+        return source.read()
+
+
+def main():
+    template = read(SITE + '/index.html')
+    legal = [
+        ('privacy-policy.md', 'privacy', 'SpiceStack privacy policy',
+         'What SpiceStack collects, why, who handles it, and how to delete it.'),
+        ('terms-of-service.md', 'terms', 'SpiceStack Terms of Service',
+         'The terms for using the SpiceStack extension and dashboard.'),
+        ('refund-policy.md', 'refunds', 'SpiceStack refund policy',
+         '14-day money-back guarantee on every SpiceStack payment.'),
+    ]
+    for source, folder, title, description in legal:
+        body = convert(read(f'{DOCS}/{source}'))
+        article = ('<main class="wrap" style="background:var(--ground);border-radius:20px;'
+                   'padding-top:24px;padding-bottom:8px">\n<article class="doc">\n'
+                   f'<h1>{title}</h1>\n{body}\n</article>\n</main>')
+        write_page(template, folder, title, description, DOC_STYLE, article)
+    write_page(template, 'pricing', 'SpiceStack pricing',
+               'SpiceStack is free for 100 leads a day. Pro has no daily limit: $19 a month or '
+               '$190 a year, with a 14-day money-back guarantee.',
+               PRICING_STYLE, read(SITE + '/tools/pricing-body.html'))
+
+
+if __name__ == '__main__':
+    main()
