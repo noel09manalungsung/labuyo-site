@@ -1,7 +1,7 @@
 """Build the pricing, terms, privacy and refund pages of the Labuyo studio site.
 
-Sources: tools/pricing-body.html, and terms-of-service.md, privacy-policy.md and
-refund-policy.md in apollo-exporter/docs. The header, footer and style come from index.html.
+Sources: tools/pricing-body.html, and terms-of-service.md, privacy-policy.md,
+refund-policy.md and data-processing-agreement.md in apollo-exporter/docs. The header, footer and style come from index.html.
 Run after editing any of them: python3 tools/build_legal.py
 """
 import html
@@ -55,7 +55,7 @@ def inline(text):
     text = text.replace('support@labuyo.app',
                         '<a href="mailto:support@labuyo.app">support@labuyo.app</a>')
     text = text.replace('+971 52 155 9650', '<a href="tel:+971521559650">+971 52 155 9650</a>')
-    return re.sub(r'labuyo\.app/(privacy|pricing|refunds)',
+    return re.sub(r'labuyo\.app/(privacy|pricing|refunds|terms|dpa)',
                   r'<a href="/\1/">labuyo.app/\1</a>', text)
 
 
@@ -125,6 +125,8 @@ def main():
          'The terms for using the SpiceStack extension and dashboard.'),
         ('refund-policy.md', 'refunds', 'SpiceStack refund policy',
          '14-day money-back guarantee on every SpiceStack payment.'),
+        ('data-processing-agreement.md', 'dpa', 'SpiceStack Data Processing Agreement',
+         'How Labuyo processes the leads you save in SpiceStack, as your processor.'),
     ]
     for source, folder, title, description in legal:
         body = convert(read(f'{DOCS}/{source}'))

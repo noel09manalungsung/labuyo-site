@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SpiceStack Data Processing Agreement · Labuyo</title>
+<meta name="description" content="How Labuyo processes the leads you save in SpiceStack, as your processor.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+  :root { --red: #D0262D; --red-dark: #A91D23; --red-bright: #F0444B; --tint: #FDECEC;
+    --ink: #17171A; --muted: #55555C; --ground: #F6F6F7; --line: #ECECEF; --green: #2F8A3E; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--ink); background: #fff; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  a { color: var(--red-dark); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  header { padding: 20px 0; }
+  header .wrap, .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 22px;
+    letter-spacing: -0.3px; color: var(--ink); text-decoration: none; }
+  .nav a { color: var(--muted); text-decoration: none; font-size: 15px; font-weight: 500; }
+  .nav a:hover { color: var(--ink); }
+  .nav { gap: 24px; }
+
+  .hero { padding: 56px 0 72px; }
+  .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 48px; align-items: center; }
+  .eyebrow { display: inline-block; background: var(--tint); color: var(--red-dark); font-weight: 600;
+    font-size: 13px; padding: 5px 12px; border-radius: 999px; margin-bottom: 18px; }
+  h1 { font-size: 54px; line-height: 1.05; letter-spacing: -1.6px; margin: 0 0 18px; }
+  h1 em { font-style: normal; color: var(--red); }
+  .lead { font-size: 19px; color: var(--muted); margin: 0 0 28px; max-width: 560px; }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .button { display: inline-block; background: var(--red); color: #fff; text-decoration: none;
+    font-weight: 600; font-size: 15px; padding: 13px 22px; border-radius: 10px; }
+  .button:hover { background: var(--red-dark); }
+  .button.ghost { background: #fff; color: var(--red-dark); border: 1px solid #F3C2C4; padding: 12px 21px; }
+  .button.ghost:hover { background: var(--tint); }
+  .hero-art { position: relative; display: grid; place-items: center; aspect-ratio: 1; max-width: 400px;
+    justify-self: center; width: 100%; }
+  .hero-art::before { content: ""; position: absolute; inset: 6%; border-radius: 50%;
+    background: radial-gradient(circle at 40% 35%, #FFF4F4 0%, var(--tint) 55%, #F9D7D8 100%); }
+  .hero-art svg { position: relative; width: 72%; height: auto; }
+
+  section.band { padding: 80px 0; }
+  section.band.grey { background: var(--ground); }
+  .section-head { max-width: 640px; margin-bottom: 36px; }
+  .section-head h2 { font-size: 34px; letter-spacing: -0.8px; line-height: 1.15; margin: 0 0 10px; }
+  .section-head p { color: var(--muted); font-size: 17px; margin: 0; }
+
+  .app { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; background: #fff;
+    border: 1px solid var(--line); border-radius: 20px; padding: 36px; align-items: center; }
+  .app-head { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+  .app-head h3 { margin: 0; font-size: 26px; letter-spacing: -0.4px; }
+  .app-head span { color: var(--muted); font-size: 14px; }
+  .app p { margin: 0 0 14px; }
+  .checks { list-style: none; padding: 0; margin: 0 0 22px; }
+  .checks li { position: relative; padding-left: 28px; margin: 8px 0; }
+  .checks li::before { content: ""; position: absolute; left: 0; top: 4px; width: 18px; height: 18px;
+    border-radius: 50%; background: var(--tint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.5l2.5 2.5L13 6.5' fill='none' stroke='%23A91D23' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat; }
+  .note { color: var(--muted); font-size: 13px; margin: 16px 0 0; }
+
+  .mock { background: var(--ground); border: 1px solid var(--line); border-radius: 14px; padding: 18px;
+    font-size: 13px; box-shadow: 0 18px 40px -24px rgba(23, 23, 26, .35); }
+  .mock-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .mock-top strong { font-size: 14px; }
+  .dots { display: flex; gap: 5px; }
+  .dots i { width: 8px; height: 8px; border-radius: 50%; background: #D9D9DE; display: block; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #fff;
+    border: 1px solid var(--line); border-radius: 10px; padding: 11px 12px; margin-top: 8px; }
+  .row .name { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .row .meta { color: var(--muted); font-size: 12px; }
+  .chip { font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+  .chip.done { background: #DCFCE7; color: #166534; }
+  .chip.running { background: #E8F0FE; color: #1A4FAF; }
+  .bar { height: 5px; background: var(--line); border-radius: 999px; margin-top: 7px; overflow: hidden; }
+  .bar div { height: 100%; width: 62%; background: var(--red); }
+
+  .plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; max-width: 760px; }
+  .plan { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 26px; }
+  .plan.pro { border-color: #F3C2C4; box-shadow: 0 0 0 3px var(--tint); }
+  .plan h3 { margin: 0 0 6px; font-size: 17px; }
+  .plan .price { font-size: 34px; font-weight: 800; letter-spacing: -0.8px; }
+  .plan .price small { font-size: 15px; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+  .plan ul { padding-left: 18px; margin: 14px 0 0; color: var(--muted); }
+  .plan li { margin: 5px 0; }
+
+  .principles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .principle { border-top: 3px solid var(--red); padding-top: 16px; }
+  .principle h3 { margin: 0 0 6px; font-size: 18px; }
+  .principle p { margin: 0; color: var(--muted); }
+
+  .story { display: grid; grid-template-columns: auto 1fr; gap: 36px; align-items: center; }
+  .story svg { width: 140px; height: auto; }
+  .story h2 { font-size: 30px; letter-spacing: -0.6px; margin: 0 0 10px; }
+  .story p { margin: 0 0 10px; color: var(--muted); font-size: 17px; max-width: 640px; }
+
+  .contact { background: var(--ink); color: #fff; border-radius: 20px; padding: 44px;
+    display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  .contact h2 { margin: 0 0 6px; font-size: 28px; letter-spacing: -0.5px; }
+  .contact p { margin: 0; color: #C8C8CE; }
+  .contact .button { background: var(--red-bright); color: var(--ink); }
+  .contact .button:hover { background: #fff; }
+
+  footer { border-top: 1px solid var(--line); padding: 26px 0 40px; color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+  @media (max-width: 860px) {
+    h1 { font-size: 40px; letter-spacing: -1px; }
+    .hero { padding: 24px 0 48px; }
+    .hero .wrap, .app, .story { grid-template-columns: minmax(0, 1fr); }
+    .hero-art { max-width: 260px; order: -1; }
+    .principles, .plans { grid-template-columns: minmax(0, 1fr); }
+    .app, .contact { padding: 26px; }
+    .nav a.hide-sm { display: none; }
+    .story svg { width: 96px; }
+    section.band { padding: 56px 0; }
+  }
+  .doc { background: #fff; border: 1px solid var(--line); border-radius: 16px;
+    padding: 32px; margin: 8px 0 48px; overflow-wrap: break-word; }
+  .doc h1 { margin: 0 0 4px; font-size: 30px; letter-spacing: -0.5px; line-height: 1.2; }
+  .doc h2 { font-size: 19px; margin: 28px 0 8px; }
+  .doc li { margin: 6px 0; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">
+      <svg width="36" height="36" viewBox="0 0 64 64" aria-hidden="true"><path d="M24.5 44C23.5 32 27 19 36.5 7.5c3 9.5 4.5 22.5 3 35.5-.5 4.5-4 7-7.5 7s-7-2-7.5-6z" fill="#D0262D"/><path d="M22 47c2-2.5 4.5-2.5 6-.5 1.5-2.5 6.5-2.5 8 0 1.5-2 4-2 6 .5-1.5 5.5-18.5 5.5-20 0z" fill="#2F8A3E"/><path d="M32 51.5c.4 3.5-1 7-4.5 9.5" fill="none" stroke="#2F8A3E" stroke-width="3" stroke-linecap="round"/></svg>
+      Labuyo
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="/#apps">Apps</a>
+      <a href="/pricing/">Pricing</a>
+      <a href="/#about" class="hide-sm">About</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap" style="background:var(--ground);border-radius:20px;padding-top:24px;padding-bottom:8px">
+<article class="doc">
+<h1>SpiceStack Data Processing Agreement</h1>
+<p>Last updated: 10 December 2026</p>
+<p>This agreement applies when you save leads in a SpiceStack account and those leads include personal data protected by the EU or UK GDPR, or by a similar data protection law. It forms part of the SpiceStack Terms of Service at <a href="/terms/">labuyo.app/terms</a>. Accepting the terms accepts this agreement; no signature is needed. If you need a signed copy, email <a href="mailto:support@labuyo.app">support@labuyo.app</a>.</p>
+<h2>1. Who does what</h2>
+<ul><li><strong>You are the controller</strong> of the leads you save. If you save them for your own client, you are that client's processor, Labuyo is your sub-processor, and this agreement applies in the same way.</li><li><strong>Labuyo is your processor.</strong> Labuyo is Noel Manalungsung, trading as Labuyo, JLT Cluster, Dubai, United Arab Emirates.</li><li>Your own account, plan, usage and support data are not covered here: Labuyo is their controller, as the privacy policy at <a href="/privacy/">labuyo.app/privacy</a> explains.</li></ul>
+<h2>2. What we process</h2>
+<ul><li><strong>Purpose:</strong> to store the leads you save with SpiceStack, so that you can view, download and delete them on the dashboard.</li><li><strong>What we do with them:</strong> store, show, export and delete them. We do not contact the people in them, enrich them, combine them with other customers' data, sell them or use them to train AI models.</li><li><strong>People concerned:</strong> the business contacts in the Apollo.io searches you save.</li><li><strong>Kinds of data:</strong> what Apollo shows for each contact: name, job title, work email and its status, city, state and country, LinkedIn, Twitter and Facebook links, company details (name, website, domain, industry, size, location, phone numbers and social links) and Apollo's person and company IDs. SpiceStack does not collect special category data; do not save any.</li><li><strong>How long:</strong> until you delete the export or your account.</li></ul>
+<h2>3. Your instructions</h2>
+<p>Your instructions are these terms and what you do in SpiceStack: saving, viewing, downloading and deleting exports and deleting your account. We process the leads only on those instructions, unless a law we are subject to requires otherwise; we then tell you first, unless that law forbids it. We tell you at once if we think an instruction breaks data protection law.</p>
+<h2>4. Confidentiality</h2>
+<p>Only Labuyo's owner can reach the database. Anyone given access later will be bound to keep the data confidential. We look at your leads only when it is needed to run SpiceStack, to answer a support request from you, or when the law requires it.</p>
+<h2>5. Security</h2>
+<ul><li>Data travels over HTTPS, and Supabase encrypts the database at rest.</li><li>Database rules let each account read and change only its own exports and leads. We test these rules from outside, as a visitor and as another signed-in account.</li><li>Sign-in is by a one-time email link; SpiceStack keeps no passwords.</li><li>Server keys stay on the server. The extension and dashboard hold only the public key, which can do no more than the database rules allow.</li><li>Each account has limits on what it can store, so one account cannot fill the service.</li></ul>
+<h2>6. Sub-processors</h2>
+<p>You authorise Labuyo to use:</p>
+<ul><li><strong>Supabase, Inc.:</strong> database and sign-in. The database and its backups are stored in Tokyo, Japan. Supabase's own sub-processors are listed at <a href="https://supabase.com/legal/subprocessors">https://supabase.com/legal/subprocessors</a>.</li><li><strong>Cloudflare, Inc. and our email provider:</strong> only for support emails, if you or a person in your leads writes to us about them.</li></ul>
+<p>Each of them is bound by a written contract with data protection obligations at least as strict as this agreement; for Supabase, its data processing agreement. Labuyo remains responsible to you for them. We will email account holders at least 30 days before adding or replacing a sub-processor that stores leads. You can object by email; if we cannot address the objection, you can delete your exports or close your account before the change takes effect.</p>
+<h2>7. Transfers outside the EU and UK</h2>
+<p>The database is in Japan, which the European Commission recognises as giving adequate protection (Decision (EU) 2019/419). Labuyo works from the United Arab Emirates, and providers may handle logs and account records in other countries, including the United States.</p>
+<p>Where the EU or UK GDPR requires safeguards for a transfer to Labuyo or to a sub-processor, the Standard Contractual Clauses (Commission Decision (EU) 2021/914) apply and are part of this agreement: Module Two (controller to processor), or Module Three (processor to processor) if you are a processor. Accepting this agreement has the same effect as signing them. In them, clause 7 does not apply, clause 9 is option 2 with the notice in section 6, the optional wording in clause 11 does not apply, clauses 17 and 18 choose Irish law and the courts of Ireland, and sections 1 to 2, 5 and 6 of this agreement are Annexes I, II and III. For transfers from the UK, the UK Addendum to those clauses applies as well.</p>
+<h2>8. Helping you</h2>
+<ul><li><strong>Requests from people in your leads:</strong> you can find, download and delete any lead yourself on the dashboard. If a person asks us, we pass the request to you where we can identify you, and do not answer it ourselves unless the law requires.</li><li><strong>Assessments:</strong> on request, we give you the information you need for a data protection impact assessment or a consultation with a regulator.</li></ul>
+<h2>9. Breaches</h2>
+<p>If a breach affects your leads, we tell you by email without undue delay, within 48 hours of learning of it where we can. We say what happened, what data and roughly how many people are affected, the likely consequences and what we are doing about it, and we send updates as we learn more.</p>
+<h2>10. Return and deletion</h2>
+<p>You can download your exports at any time as CSV or Excel. Deleting an export or your account removes its leads from the database at once; copies in the database provider's backups are removed as those backups expire. If we ever close SpiceStack, we will tell you first and give you time to download your exports, then delete them.</p>
+<h2>11. Information and audits</h2>
+<p>On request, we give you the information you need to show that this agreement is met, and we answer written questions about it. If that is not enough, or a regulator asks, you or an independent auditor bound to confidentiality may inspect our compliance, with 30 days' notice, at your cost and at most once a year, unless there has been a breach.</p>
+<h2>12. Liability and order</h2>
+<p>Liability under this agreement follows section 14 of the terms, except where the Standard Contractual Clauses or the law do not allow a limit. If documents conflict, the Standard Contractual Clauses come first, then this agreement, then the terms.</p>
+<h2>13. Changes</h2>
+<p>We may update this agreement. We will change the date above and email account holders before an important change takes effect. We will not reduce the protection it gives your leads.</p>
+<h2>Contact</h2>
+<p>Noel Manalungsung, trading as Labuyo<br>JLT Cluster, Dubai, United Arab Emirates<br><a href="mailto:support@labuyo.app">support@labuyo.app</a><br><a href="tel:+971521559650">+971 52 155 9650</a></p>
+</article>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Noel Manalungsung, trading as Labuyo</span>
+    <span>Labuyo · <a href="mailto:support@labuyo.app">support@labuyo.app</a> · <a href="/pricing/">Pricing</a> · <a href="/terms/">Terms</a> · <a href="/privacy/">Privacy</a> · <a href="/refunds/">Refunds</a></span>
+  </div>
+</footer>
+</body>
+</html>
