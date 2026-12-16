@@ -3,14 +3,41 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Labuyo · Small tools for sales and marketing work</title>
-<meta name="description" content="Labuyo is a small software studio making browser extensions and web apps for sales and marketing work. Its first app is SpiceStack, which exports the leads your Apollo search shows.">
+<title>Labuyo · SpiceStack exports Apollo.io leads to CSV, Excel and JSON</title>
+<meta name="description" content="Labuyo makes small tools for sales and marketing work. Its first app, SpiceStack, is a Chrome extension that exports the leads your Apollo.io search shows to CSV, Excel or JSON. Free for 100 leads a day.">
 <meta name="theme-color" content="#D0262D">
-<meta property="og:title" content="Labuyo">
-<meta property="og:description" content="Small tools for sales and marketing work. First app: SpiceStack.">
+<link rel="canonical" href="https://labuyo.app/">
+<meta property="og:title" content="Labuyo · SpiceStack exports your Apollo search to a file">
+<meta property="og:description" content="Small tools for sales and marketing work. SpiceStack exports the leads your Apollo.io search shows to CSV, Excel or JSON.">
 <meta property="og:url" content="https://labuyo.app/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Labuyo">
+<meta property="og:image" content="https://labuyo.app/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://labuyo.app/#organization",
+      "name": "Labuyo",
+      "url": "https://labuyo.app/",
+      "logo": "https://labuyo.app/logo.png",
+      "email": "support@labuyo.app",
+      "description": "A small software studio making browser extensions and web apps for sales and marketing work."
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://labuyo.app/#website",
+      "name": "Labuyo",
+      "url": "https://labuyo.app/",
+      "publisher": { "@id": "https://labuyo.app/#organization" }
+    }
+  ]
+}
+</script>
 <style>
   :root { --red: #D0262D; --red-dark: #A91D23; --red-bright: #F0444B; --tint: #FDECEC;
     --ink: #17171A; --muted: #55555C; --ground: #F6F6F7; --line: #ECECEF; --green: #2F8A3E; }
@@ -187,7 +214,7 @@
             <a class="button ghost" href="https://spicestack.labuyo.app/">Open the dashboard</a>
             <a class="button ghost" href="/pricing/">Pricing</a>
           </div>
-          <p class="note"><a href="/apollo-export-more-than-2500-leads/">How to export more than 2,500 leads from Apollo</a></p>
+          <p class="note">Guides: <a href="/apollo-export-more-than-2500-leads/">How to export more than 2,500 leads from Apollo</a> · <a href="/apollo-scraper-alternatives/">Apollo scraper alternatives, compared</a></p>
           <p class="note">SpiceStack does not send emails or messages, and is not made by or connected to Apollo.io.</p>
         </div>
         <div class="mock" aria-hidden="true">
@@ -299,7 +326,7 @@
 <footer>
   <div class="wrap">
     <span>© 2026 Noel Manalungsung, trading as Labuyo</span>
-    <span>Labuyo · <a href="mailto:support@labuyo.app">support@labuyo.app</a> · <a href="/pricing/">Pricing</a> · <a href="/terms/">Terms</a> · <a href="/privacy/">Privacy</a> · <a href="/refunds/">Refunds</a></span>
+    <span>Labuyo · <a href="mailto:support@labuyo.app">support@labuyo.app</a> · <a href="/pricing/">Pricing</a> · <a href="/apollo-export-more-than-2500-leads/">Export over 2,500</a> · <a href="/apollo-scraper-alternatives/">Alternatives</a> · <a href="/terms/">Terms</a> · <a href="/privacy/">Privacy</a> · <a href="/refunds/">Refunds</a></span>
   </div>
 </footer>
 </body>

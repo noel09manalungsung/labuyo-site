@@ -89,6 +89,7 @@ def between(text, start, end):
 
 def write_page(template, folder, title, description, extra_style, main_html):
     style = between(template, '<style>', '</style>').replace('</style>', extra_style + '</style>')
+    url = f'https://labuyo.app/{folder}/'
     page = f'''<!doctype html>
 <html lang="en">
 <head>
@@ -96,6 +97,14 @@ def write_page(template, folder, title, description, extra_style, main_html):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} · Labuyo</title>
 <meta name="description" content="{description}">
+<link rel="canonical" href="{url}">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{description}">
+<meta property="og:url" content="{url}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Labuyo">
+<meta property="og:image" content="https://labuyo.app/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 {style}
 </head>
