@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Export more than 2,500 leads from Apollo.io · SpiceStack</title>
+<meta name="description" content="Apollo shows at most 2,500 results per search. How to split a search by company size by hand, or let SpiceStack export the whole search in batches to CSV or Excel.">
+<link rel="canonical" href="https://labuyo.app/apollo-export-more-than-2500-leads/">
+<meta property="og:title" content="How to export more than 2,500 leads from Apollo.io">
+<meta property="og:description" content="Why Apollo stops at 2,500 results, how to split a search by hand, and how SpiceStack does it for you.">
+<meta property="og:url" content="https://labuyo.app/apollo-export-more-than-2500-leads/">
+<meta property="og:type" content="article">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+  :root { --red: #D0262D; --red-dark: #A91D23; --red-bright: #F0444B; --tint: #FDECEC;
+    --ink: #17171A; --muted: #55555C; --ground: #F6F6F7; --line: #ECECEF; --green: #2F8A3E; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--ink); background: #fff; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  a { color: var(--red-dark); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  header { padding: 20px 0; }
+  header .wrap, .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 22px;
+    letter-spacing: -0.3px; color: var(--ink); text-decoration: none; }
+  .nav a { color: var(--muted); text-decoration: none; font-size: 15px; font-weight: 500; }
+  .nav a:hover { color: var(--ink); }
+  .nav { gap: 24px; }
+
+  .hero { padding: 56px 0 72px; }
+  .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 48px; align-items: center; }
+  .eyebrow { display: inline-block; background: var(--tint); color: var(--red-dark); font-weight: 600;
+    font-size: 13px; padding: 5px 12px; border-radius: 999px; margin-bottom: 18px; }
+  h1 { font-size: 54px; line-height: 1.05; letter-spacing: -1.6px; margin: 0 0 18px; }
+  h1 em { font-style: normal; color: var(--red); }
+  .lead { font-size: 19px; color: var(--muted); margin: 0 0 28px; max-width: 560px; }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .button { display: inline-block; background: var(--red); color: #fff; text-decoration: none;
+    font-weight: 600; font-size: 15px; padding: 13px 22px; border-radius: 10px; }
+  .button:hover { background: var(--red-dark); }
+  .button.ghost { background: #fff; color: var(--red-dark); border: 1px solid #F3C2C4; padding: 12px 21px; }
+  .button.ghost:hover { background: var(--tint); }
+  .hero-art { position: relative; display: grid; place-items: center; aspect-ratio: 1; max-width: 400px;
+    justify-self: center; width: 100%; }
+  .hero-art::before { content: ""; position: absolute; inset: 6%; border-radius: 50%;
+    background: radial-gradient(circle at 40% 35%, #FFF4F4 0%, var(--tint) 55%, #F9D7D8 100%); }
+  .hero-art svg { position: relative; width: 72%; height: auto; }
+
+  section.band { padding: 80px 0; }
+  section.band.grey { background: var(--ground); }
+  .section-head { max-width: 640px; margin-bottom: 36px; }
+  .section-head h2 { font-size: 34px; letter-spacing: -0.8px; line-height: 1.15; margin: 0 0 10px; }
+  .section-head p { color: var(--muted); font-size: 17px; margin: 0; }
+
+  .app { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; background: #fff;
+    border: 1px solid var(--line); border-radius: 20px; padding: 36px; align-items: center; }
+  .app-head { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+  .app-head h3 { margin: 0; font-size: 26px; letter-spacing: -0.4px; }
+  .app-head span { color: var(--muted); font-size: 14px; }
+  .app p { margin: 0 0 14px; }
+  .checks { list-style: none; padding: 0; margin: 0 0 22px; }
+  .checks li { position: relative; padding-left: 28px; margin: 8px 0; }
+  .checks li::before { content: ""; position: absolute; left: 0; top: 4px; width: 18px; height: 18px;
+    border-radius: 50%; background: var(--tint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.5l2.5 2.5L13 6.5' fill='none' stroke='%23A91D23' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat; }
+  .note { color: var(--muted); font-size: 13px; margin: 16px 0 0; }
+
+  .mock { background: var(--ground); border: 1px solid var(--line); border-radius: 14px; padding: 18px;
+    font-size: 13px; box-shadow: 0 18px 40px -24px rgba(23, 23, 26, .35); }
+  .mock-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .mock-top strong { font-size: 14px; }
+  .dots { display: flex; gap: 5px; }
+  .dots i { width: 8px; height: 8px; border-radius: 50%; background: #D9D9DE; display: block; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #fff;
+    border: 1px solid var(--line); border-radius: 10px; padding: 11px 12px; margin-top: 8px; }
+  .row .name { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .row .meta { color: var(--muted); font-size: 12px; }
+  .chip { font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+  .chip.done { background: #DCFCE7; color: #166534; }
+  .chip.running { background: #E8F0FE; color: #1A4FAF; }
+  .bar { height: 5px; background: var(--line); border-radius: 999px; margin-top: 7px; overflow: hidden; }
+  .bar div { height: 100%; width: 62%; background: var(--red); }
+
+  .plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; max-width: 760px; }
+  .plan { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 26px; }
+  .plan.pro { border-color: #F3C2C4; box-shadow: 0 0 0 3px var(--tint); }
+  .plan h3 { margin: 0 0 6px; font-size: 17px; }
+  .plan .price { font-size: 34px; font-weight: 800; letter-spacing: -0.8px; }
+  .plan .price small { font-size: 15px; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+  .plan ul { padding-left: 18px; margin: 14px 0 0; color: var(--muted); }
+  .plan li { margin: 5px 0; }
+
+  .principles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .principle { border-top: 3px solid var(--red); padding-top: 16px; }
+  .principle h3 { margin: 0 0 6px; font-size: 18px; }
+  .principle p { margin: 0; color: var(--muted); }
+
+  .story { display: grid; grid-template-columns: auto 1fr; gap: 36px; align-items: center; }
+  .story svg { width: 140px; height: auto; }
+  .story h2 { font-size: 30px; letter-spacing: -0.6px; margin: 0 0 10px; }
+  .story p { margin: 0 0 10px; color: var(--muted); font-size: 17px; max-width: 640px; }
+
+  .contact { background: var(--ink); color: #fff; border-radius: 20px; padding: 44px;
+    display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  .contact h2 { margin: 0 0 6px; font-size: 28px; letter-spacing: -0.5px; }
+  .contact p { margin: 0; color: #C8C8CE; }
+  .contact .button { background: var(--red-bright); color: var(--ink); }
+  .contact .button:hover { background: #fff; }
+
+  footer { border-top: 1px solid var(--line); padding: 26px 0 40px; color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+  @media (max-width: 860px) {
+    h1 { font-size: 40px; letter-spacing: -1px; }
+    .hero { padding: 24px 0 48px; }
+    .hero .wrap, .app, .story { grid-template-columns: minmax(0, 1fr); }
+    .hero-art { max-width: 260px; order: -1; }
+    .principles, .plans { grid-template-columns: minmax(0, 1fr); }
+    .app, .contact { padding: 26px; }
+    .nav a.hide-sm { display: none; }
+    .story svg { width: 96px; }
+    section.band { padding: 56px 0; }
+  }
+  .doc { background: #fff; border: 1px solid var(--line); border-radius: 16px;
+    padding: 32px; margin: 8px 0 48px; overflow-wrap: break-word; }
+  .doc h1 { margin: 0 0 4px; font-size: 30px; letter-spacing: -0.5px; line-height: 1.2; }
+  .doc h2 { font-size: 19px; margin: 28px 0 8px; }
+  .doc li { margin: 6px 0; }
+  .doc h2 { font-size: 22px; margin: 34px 0 10px; letter-spacing: -0.3px; }
+  .doc h3 { font-size: 17px; margin: 22px 0 6px; }
+  .doc .lead { font-size: 18px; margin: 10px 0 22px; max-width: none; }
+  .doc ol li, .doc ul li { margin: 8px 0; }
+  .doc .callout { background: var(--tint); border-radius: 12px; padding: 16px 18px; margin: 18px 0; }
+  .doc .warn { background: var(--ground); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin: 18px 0; }
+  .doc .cta { display: flex; gap: 12px; flex-wrap: wrap; margin: 22px 0 6px; }
+  .doc table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 15px; }
+  .doc th, .doc td { text-align: left; border-bottom: 1px solid var(--line); padding: 9px 8px; vertical-align: top; }
+  .doc th { color: var(--muted); font-weight: 600; }
+  .doc code { background: var(--ground); padding: 1px 6px; border-radius: 6px; font-size: 14px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">
+      <svg width="36" height="36" viewBox="0 0 64 64" aria-hidden="true"><path d="M24.5 44C23.5 32 27 19 36.5 7.5c3 9.5 4.5 22.5 3 35.5-.5 4.5-4 7-7.5 7s-7-2-7.5-6z" fill="#D0262D"/><path d="M22 47c2-2.5 4.5-2.5 6-.5 1.5-2.5 6.5-2.5 8 0 1.5-2 4-2 6 .5-1.5 5.5-18.5 5.5-20 0z" fill="#2F8A3E"/><path d="M32 51.5c.4 3.5-1 7-4.5 9.5" fill="none" stroke="#2F8A3E" stroke-width="3" stroke-linecap="round"/></svg>
+      Labuyo
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="/#apps">Apps</a>
+      <a href="/pricing/">Pricing</a>
+      <a href="/#about" class="hide-sm">About</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap" style="background:var(--ground);border-radius:20px;padding-top:24px;padding-bottom:8px">
+<article class="doc">
+<h1>How to export more than 2,500 leads from Apollo.io</h1>
+<p class="lead">An Apollo people search shows at most 2,500 results, however many people match. Here is why, how to get the rest by hand, and how SpiceStack does it for you.</p>
+
+<h2>Why Apollo stops at 2,500</h2>
+<p>Apollo shows a search 25 people per page, for at most 100 pages. That makes 2,500 people. If your filters match 12,000 people, the other 9,500 are still in Apollo, but this search will never show them.</p>
+<p>The way around it is to split the search into smaller ones, each under 2,500 results, so that every search can be shown, and saved, to the end.</p>
+
+<h2>Method 1: split the search by hand</h2>
+<ol>
+  <li>Open your people search in Apollo with all your filters set.</li>
+  <li>Open the <strong># Employees</strong> filter. Apollo usually shows how many of your results fall in each company-size range, such as 1-10, 11-20 or 21-50.</li>
+  <li>Pick one range, or a few next to each other, that together stay under 2,500 results.</li>
+  <li>Save or export those results.</li>
+  <li>Move on to the next range, and repeat until every range is done.</li>
+  <li>Combine the files in a spreadsheet.</li>
+</ol>
+<p>It works, but a 20,000-result search takes a dozen or more rounds, and it is easy to skip a range or save one twice. One more catch: people whose company size Apollo does not know are in no range, so a size split never reaches them.</p>
+
+<h2>Method 2: let SpiceStack split it for you</h2>
+<p>SpiceStack is a Chrome extension that does the same split for you. It plans batches from the # Employees ranges, keeps each one under 2,500, and works through them while you do something else.</p>
+<ol>
+  <li>Install SpiceStack from the Chrome Web Store.</li>
+  <li>Open your people search in Apollo and set your filters as usual.</li>
+  <li>Press <strong>Export leads</strong> at the bottom right of the page and start the export.</li>
+  <li>Download the batches as CSV, Excel or JSON when they finish.</li>
+</ol>
+<ul>
+  <li><strong>Several tabs at once:</strong> a large export runs in up to 10 Apollo tabs side by side (3 by default).</li>
+  <li><strong>Clear file names:</strong> date, the search name, the batch and its company size, for example <code>2026-11-23_SpiceStack_Marketing-Directors_Batch-2_11-to-50-employees.csv</code>.</li>
+  <li><strong>Stop when you like:</strong> stop at any time and keep everything collected so far.</li>
+  <li><strong>Every export in one place:</strong> a dashboard lists every export and batch, and lets you download them again from any browser.</li>
+</ul>
+<div class="cta">
+  <a class="button" href="https://chromewebstore.google.com/detail/knnbjmklbppcofigmgkhmdibmebmldok">Add SpiceStack to Chrome</a>
+  <a class="button ghost" href="/pricing/">See pricing</a>
+</div>
+
+<h2>What you get in the file</h2>
+<p>One row per person, with the details your search shows. That includes name, job title, LinkedIn URL and location, plus the company's name, website, domain, size, industry, location, social links and phone numbers. Every file has the same columns, so a spreadsheet or CRM import you set up once keeps working.</p>
+<div class="callout"><strong>Emails and credits.</strong> SpiceStack saves what Apollo shows your account; it does not unlock anything. An email your account has already revealed is in the file. An email that is still hidden in Apollo stays empty. SpiceStack does not use Apollo's own export button, so it does not spend Apollo export credits.</div>
+
+<h2>Free or Pro</h2>
+<table>
+  <tr><th></th><th>Free</th><th>Pro</th></tr>
+  <tr><td>Leads</td><td>100 a day</td><td>No daily limit</td></tr>
+  <tr><td>Searches over 2,500 results</td><td>The first leads, up to the day's 100</td><td>The whole search, in batches</td></tr>
+  <tr><td>Apollo tabs at once</td><td>1</td><td>Up to 10</td></tr>
+  <tr><td>Price</td><td>Free, with or without an account</td><td>US$19 a month or US$190 a year, with a 14-day money-back guarantee</td></tr>
+</table>
+
+<h2>Questions</h2>
+<h3>Does it work with a free Apollo account?</h3>
+<p>Yes. SpiceStack works with whatever your Apollo account shows in a people search, on any Apollo plan.</p>
+<h3>Is this allowed by Apollo?</h3>
+<div class="warn">Apollo's terms do not allow automated collection, and Apollo can limit or close accounts. SpiceStack is not affiliated with, endorsed by or connected to Apollo.io. You use it at your own risk, and you are responsible for how you use the data, including data-protection and anti-spam rules.</div>
+<h3>Where is my data kept?</h3>
+<p>An export is kept in your browser until you download or delete it. If you sign in, it is also saved to your SpiceStack account, so the dashboard can show it. SpiceStack runs only on app.apollo.io and its own dashboard, and has no analytics or ad tracking. See the <a href="/privacy/">privacy policy</a>.</p>
+<h3>Can I get my money back?</h3>
+<p>Yes, within 14 days of any payment, no questions asked. See the <a href="/refunds/">refund policy</a>.</p>
+
+<div class="cta">
+  <a class="button" href="https://chromewebstore.google.com/detail/knnbjmklbppcofigmgkhmdibmebmldok">Add SpiceStack to Chrome</a>
+</div>
+<p class="note">Questions? Write to <a href="mailto:support@labuyo.app">support@labuyo.app</a>.</p>
+</article>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Noel Manalungsung, trading as Labuyo</span>
+    <span>Labuyo · <a href="mailto:support@labuyo.app">support@labuyo.app</a> · <a href="/pricing/">Pricing</a> · <a href="/terms/">Terms</a> · <a href="/privacy/">Privacy</a> · <a href="/refunds/">Refunds</a></span>
+  </div>
+</footer>
+</body>
+</html>
