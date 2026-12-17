@@ -51,6 +51,31 @@ PRICING_STYLE = '''  .price-hero { padding: 40px 0 72px; }
   }
 '''
 
+PRODUCT_STYLE = '''  .steps { max-width: 760px; padding-left: 22px; }
+  .steps li { margin-bottom: 10px; }
+  .compare td { color: var(--muted); }
+'''
+
+CHILI_DESCRIPTION = ('ChiliCompass exports your LinkedIn Sales Navigator people searches, lead '
+                     'lists and company searches to CSV, Excel or JSON. Free, up to 2,500 rows a '
+                     'day.')
+
+CHILI_LD = '''<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "ChiliCompass",
+  "url": "https://labuyo.app/chilicompass/",
+  "description": "A browser extension that exports LinkedIn Sales Navigator lead searches, lead lists and account searches to CSV, Excel or JSON.",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Chrome",
+  "image": "https://labuyo.app/og-chilicompass.png",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "publisher": { "@type": "Organization", "@id": "https://labuyo.app/#organization", "name": "Labuyo", "url": "https://labuyo.app/" }
+}
+</script>
+'''
+
 
 def inline(text):
     text = html.escape(text, quote=False)
@@ -93,7 +118,8 @@ def between(text, start, end):
     return text[first:text.index(end, first) + len(end)]
 
 
-def write_page(template, folder, title, description, extra_style, main_html):
+def write_page(template, folder, title, description, extra_style, main_html, *,
+               image='og.png', head_extra=''):
     style = between(template, '<style>', '</style>').replace('</style>', extra_style + '</style>')
     url = f'https://labuyo.app/{folder}/'
     page = f'''<!doctype html>
@@ -109,10 +135,10 @@ def write_page(template, folder, title, description, extra_style, main_html):
 <meta property="og:url" content="{url}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Labuyo">
-<meta property="og:image" content="https://labuyo.app/og.png">
+<meta property="og:image" content="https://labuyo.app/{image}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-{style}
+{head_extra}{style}
 </head>
 <body>
 {between(template, '<header>', '</header>')}
@@ -157,15 +183,16 @@ def main():
         article = ('<main class="wrap" style="background:var(--ground);border-radius:20px;'
                    'padding-top:24px;padding-bottom:8px">\n<article class="doc">\n'
                    f'<h1>{title}</h1>\n{body}\n</article>\n</main>')
-        write_page(template, folder, title, description, DOC_STYLE, article)
+        image = 'og-chilicompass.png' if docs == CHILI_DOCS else 'og.png'
+        write_page(template, folder, title, description, DOC_STYLE, article, image=image)
     write_page(template, 'pricing', 'SpiceStack pricing',
                'SpiceStack is free for 100 leads a day. Pro has no daily limit: $19 a month or '
                '$190 a year, with a 14-day money-back guarantee.',
                PRICING_STYLE, read(SITE + '/tools/pricing-body.html'))
     write_page(template, 'chilicompass', 'ChiliCompass: export Sales Navigator searches to a file',
-               'ChiliCompass exports your LinkedIn Sales Navigator people searches, lead lists and '
-               'company searches to CSV, Excel or JSON. Free, up to 2,500 rows a day.',
-               '', read(SITE + '/tools/chilicompass-body.html'))
+               CHILI_DESCRIPTION, PRICING_STYLE + PRODUCT_STYLE,
+               read(SITE + '/tools/chilicompass-body.html'),
+               image='og-chilicompass.png', head_extra=CHILI_LD)
 
 
 if __name__ == '__main__':
