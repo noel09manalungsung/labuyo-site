@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Export Sales Navigator leads to CSV or Excel · Labuyo</title>
+<meta name="description" content="Sales Navigator has no export button. What LinkedIn offers, the 2,500 and 1,000 result limits, how to split a big search, and how to save it safely.">
+<link rel="canonical" href="https://labuyo.app/export-sales-navigator-leads/">
+<meta property="og:title" content="Export Sales Navigator leads to CSV or Excel">
+<meta property="og:description" content="Sales Navigator has no export button. What LinkedIn offers, the 2,500 and 1,000 result limits, how to split a big search, and how to save it safely.">
+<meta property="og:url" content="https://labuyo.app/export-sales-navigator-leads/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Labuyo">
+<meta property="og:image" content="https://labuyo.app/og-chilicompass.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How to export LinkedIn Sales Navigator leads to CSV or Excel",
+  "description": "What LinkedIn offers, the 2,500 and 1,000 result limits, how to split a big search, and how to save it to a file safely.",
+  "image": "https://labuyo.app/og-chilicompass.png",
+  "datePublished": "2026-12-17T18:00:00+04:00",
+  "dateModified": "2026-12-17T18:00:00+04:00",
+  "author": { "@type": "Organization", "name": "Labuyo", "url": "https://labuyo.app/" },
+  "publisher": { "@type": "Organization", "name": "Labuyo", "url": "https://labuyo.app/", "logo": { "@type": "ImageObject", "url": "https://labuyo.app/logo.png" } },
+  "mainEntityOfPage": "https://labuyo.app/export-sales-navigator-leads/"
+}
+</script>
+<style>
+  :root { --red: #D0262D; --red-dark: #A91D23; --red-bright: #F0444B; --tint: #FDECEC;
+    --ink: #17171A; --muted: #55555C; --ground: #F6F6F7; --line: #ECECEF; --green: #2F8A3E; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--ink); background: #fff; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  a { color: var(--red-dark); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  header { padding: 20px 0; }
+  header .wrap, .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 22px;
+    letter-spacing: -0.3px; color: var(--ink); text-decoration: none; }
+  .nav a { color: var(--muted); text-decoration: none; font-size: 15px; font-weight: 500; }
+  .nav a:hover { color: var(--ink); }
+  .nav { gap: 24px; }
+
+  .hero { padding: 56px 0 72px; }
+  .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 48px; align-items: center; }
+  .eyebrow { display: inline-block; background: var(--tint); color: var(--red-dark); font-weight: 600;
+    font-size: 13px; padding: 5px 12px; border-radius: 999px; margin-bottom: 18px; }
+  h1 { font-size: 54px; line-height: 1.05; letter-spacing: -1.6px; margin: 0 0 18px; }
+  h1 em { font-style: normal; color: var(--red); }
+  .lead { font-size: 19px; color: var(--muted); margin: 0 0 28px; max-width: 560px; }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .button { display: inline-block; background: var(--red); color: #fff; text-decoration: none;
+    font-weight: 600; font-size: 15px; padding: 13px 22px; border-radius: 10px; }
+  .button:hover { background: var(--red-dark); }
+  .button.ghost { background: #fff; color: var(--red-dark); border: 1px solid #F3C2C4; padding: 12px 21px; }
+  .button.ghost:hover { background: var(--tint); }
+  .hero-art { position: relative; display: grid; place-items: center; aspect-ratio: 1; max-width: 400px;
+    justify-self: center; width: 100%; }
+  .hero-art::before { content: ""; position: absolute; inset: 6%; border-radius: 50%;
+    background: radial-gradient(circle at 40% 35%, #FFF4F4 0%, var(--tint) 55%, #F9D7D8 100%); }
+  .hero-art svg { position: relative; width: 72%; height: auto; }
+
+  section.band { padding: 80px 0; }
+  section.band.grey { background: var(--ground); }
+  .section-head { max-width: 640px; margin-bottom: 36px; }
+  .section-head h2 { font-size: 34px; letter-spacing: -0.8px; line-height: 1.15; margin: 0 0 10px; }
+  .section-head p { color: var(--muted); font-size: 17px; margin: 0; }
+
+  .app { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; background: #fff;
+    border: 1px solid var(--line); border-radius: 20px; padding: 36px; align-items: center; }
+  .app-head { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+  .app-head h3 { margin: 0; font-size: 26px; letter-spacing: -0.4px; }
+  .app-head span { color: var(--muted); font-size: 14px; }
+  .app p { margin: 0 0 14px; }
+  .checks { list-style: none; padding: 0; margin: 0 0 22px; }
+  .checks li { position: relative; padding-left: 28px; margin: 8px 0; }
+  .checks li::before { content: ""; position: absolute; left: 0; top: 4px; width: 18px; height: 18px;
+    border-radius: 50%; background: var(--tint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.5l2.5 2.5L13 6.5' fill='none' stroke='%23A91D23' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat; }
+  .note { color: var(--muted); font-size: 13px; margin: 16px 0 0; }
+
+  .mock { background: var(--ground); border: 1px solid var(--line); border-radius: 14px; padding: 18px;
+    font-size: 13px; box-shadow: 0 18px 40px -24px rgba(23, 23, 26, .35); }
+  .mock-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .mock-top strong { font-size: 14px; }
+  .dots { display: flex; gap: 5px; }
+  .dots i { width: 8px; height: 8px; border-radius: 50%; background: #D9D9DE; display: block; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #fff;
+    border: 1px solid var(--line); border-radius: 10px; padding: 11px 12px; margin-top: 8px; }
+  .row .name { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .row .meta { color: var(--muted); font-size: 12px; }
+  .chip { font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+  .chip.done { background: #DCFCE7; color: #166534; }
+  .chip.running { background: #E8F0FE; color: #1A4FAF; }
+  .bar { height: 5px; background: var(--line); border-radius: 999px; margin-top: 7px; overflow: hidden; }
+  .bar div { height: 100%; width: 62%; background: var(--red); }
+
+  .plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; max-width: 760px; }
+  .plan { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 26px; }
+  .plan.pro { border-color: #F3C2C4; box-shadow: 0 0 0 3px var(--tint); }
+  .plan h3 { margin: 0 0 6px; font-size: 17px; }
+  .plan .price { font-size: 34px; font-weight: 800; letter-spacing: -0.8px; }
+  .plan .price small { font-size: 15px; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+  .plan ul { padding-left: 18px; margin: 14px 0 0; color: var(--muted); }
+  .plan li { margin: 5px 0; }
+
+  .principles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .principle { border-top: 3px solid var(--red); padding-top: 16px; }
+  .principle h3 { margin: 0 0 6px; font-size: 18px; }
+  .principle p { margin: 0; color: var(--muted); }
+
+  .story { display: grid; grid-template-columns: auto 1fr; gap: 36px; align-items: center; }
+  .story svg { width: 140px; height: auto; }
+  .story h2 { font-size: 30px; letter-spacing: -0.6px; margin: 0 0 10px; }
+  .story p { margin: 0 0 10px; color: var(--muted); font-size: 17px; max-width: 640px; }
+
+  .contact { background: var(--ink); color: #fff; border-radius: 20px; padding: 44px;
+    display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  .contact h2 { margin: 0 0 6px; font-size: 28px; letter-spacing: -0.5px; }
+  .contact p { margin: 0; color: #C8C8CE; }
+  .contact .button { background: var(--red-bright); color: var(--ink); }
+  .contact .button:hover { background: #fff; }
+
+  footer { border-top: 1px solid var(--line); padding: 26px 0 40px; color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+  @media (max-width: 860px) {
+    h1 { font-size: 40px; letter-spacing: -1px; }
+    .hero { padding: 24px 0 48px; }
+    .hero .wrap, .app, .story { grid-template-columns: minmax(0, 1fr); }
+    .hero-art { max-width: 260px; order: -1; }
+    .principles, .plans { grid-template-columns: minmax(0, 1fr); }
+    .app, .contact { padding: 26px; }
+    .nav a.hide-sm { display: none; }
+    .story svg { width: 96px; }
+    section.band { padding: 56px 0; }
+  }
+  .doc { background: #fff; border: 1px solid var(--line); border-radius: 16px;
+    padding: 32px; margin: 8px 0 48px; overflow-wrap: break-word; }
+  .doc h1 { margin: 0 0 4px; font-size: 30px; letter-spacing: -0.5px; line-height: 1.2; }
+  .doc h2 { font-size: 19px; margin: 28px 0 8px; }
+  .doc li { margin: 6px 0; }
+  .doc h2 { font-size: 22px; margin: 34px 0 10px; letter-spacing: -0.3px; }
+  .doc h3 { font-size: 17px; margin: 22px 0 6px; }
+  .doc .lead { font-size: 18px; margin: 10px 0 22px; max-width: none; }
+  .doc ol li, .doc ul li { margin: 8px 0; }
+  .doc .callout { background: var(--tint); border-radius: 12px; padding: 16px 18px; margin: 18px 0; }
+  .doc .warn { background: var(--ground); border: 1px solid var(--line); border-radius: 12px;
+    padding: 16px 18px; margin: 18px 0; }
+  .doc .cta { display: flex; gap: 12px; flex-wrap: wrap; margin: 22px 0 6px; }
+  .doc table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 15px; }
+  .doc th, .doc td { text-align: left; border-bottom: 1px solid var(--line); padding: 9px 8px;
+    vertical-align: top; }
+  .doc th { color: var(--muted); font-weight: 600; }
+  .doc code { background: var(--ground); padding: 1px 6px; border-radius: 6px; font-size: 14px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">
+      <svg width="36" height="36" viewBox="0 0 64 64" aria-hidden="true"><path d="M24.5 44C23.5 32 27 19 36.5 7.5c3 9.5 4.5 22.5 3 35.5-.5 4.5-4 7-7.5 7s-7-2-7.5-6z" fill="#D0262D"/><path d="M22 47c2-2.5 4.5-2.5 6-.5 1.5-2.5 6.5-2.5 8 0 1.5-2 4-2 6 .5-1.5 5.5-18.5 5.5-20 0z" fill="#2F8A3E"/><path d="M32 51.5c.4 3.5-1 7-4.5 9.5" fill="none" stroke="#2F8A3E" stroke-width="3" stroke-linecap="round"/></svg>
+      Labuyo
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="/#apps">Apps</a>
+      <a href="/pricing/">Pricing</a>
+      <a href="/#about" class="hide-sm">About</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap" style="background:var(--ground);border-radius:20px;padding-top:24px;padding-bottom:8px">
+<article class="doc">
+<h1>How to export LinkedIn Sales Navigator leads to CSV or Excel</h1>
+<p class="note" style="margin:0">By Labuyo, the makers of ChiliCompass · Updated <time datetime="2026-12-17">17 December 2026</time></p>
+<p class="lead">Sales Navigator has no export button. Here is what LinkedIn does offer, how many results one search can give you, how to split a big search, and how to save the results to a file without putting your account at more risk than you need to.</p>
+
+<h2>Can you export leads from Sales Navigator?</h2>
+<p>Not to a file. LinkedIn's help centre says Sales Navigator <a href="https://www.linkedin.com/help/linkedin/answer/a102031">does not offer a way to export lead or account information</a> to a CSV or Excel file, on any plan.</p>
+<p>What LinkedIn offers instead:</p>
+<ul>
+  <li><strong>CRM Sync</strong>, on the Advanced Plus plan only. It connects Sales Navigator to a CRM such as Salesforce, Microsoft Dynamics or HubSpot. It moves information between the two systems; it does not give you a spreadsheet.</li>
+  <li><strong>CSV upload</strong>, on Advanced and Advanced Plus. This goes the other way: you upload a list of your accounts into Sales Navigator.</li>
+</ul>
+<p>So if you work on Core or Advanced, or you want a file rather than a CRM, you either copy results by hand or use a browser extension.</p>
+
+<h2>How many results one search can give you</h2>
+<p>Whatever tool you use, it can only reach what Sales Navigator lets you see. LinkedIn <a href="https://www.linkedin.com/help/sales-navigator/answer/a106030">limits how far you can page through a search</a>, and <a href="https://www.linkedin.com/help/linkedin/answer/49981">how many leads a list can hold</a>:</p>
+<table>
+  <tr><th>What</th><th>Most you can see</th></tr>
+  <tr><td>Lead search</td><td>2,500 results: 100 pages of 25</td></tr>
+  <tr><td>Account (company) search</td><td>1,000 results: 40 pages of 25</td></tr>
+  <tr><td>One lead list</td><td>1,000 leads</td></tr>
+  <tr><td>All saved leads</td><td>10,000 leads in total</td></tr>
+</table>
+<p>If your filters match 8,000 people, the search still stops at page 100. The other 5,500 are in Sales Navigator, but this search will never show them.</p>
+
+<h2>Method 1: copy by hand</h2>
+<p>For a few dozen leads, copying names, titles and companies into a spreadsheet works. Past that it is slow: one page holds 25 people, so 1,000 leads is 40 pages of copying, and it is easy to skip a row or a page.</p>
+
+<h2>Method 2: split a big search into smaller ones</h2>
+<p>To get past the 2,500 limit, split one big search into several that each stay under it, and export each one:</p>
+<ol>
+  <li>Set your filters as usual and note the result count.</li>
+  <li>Add one more filter that divides the results into groups, such as <strong>Geography</strong> (one country or region at a time), <strong>Company headcount</strong> (1-10, 11-50, 51-200 and so on) or <strong>Seniority level</strong>.</li>
+  <li>Check that each group shows fewer than 2,500 results (1,000 for account searches). Split a group again if it does not.</li>
+  <li>Save or export each group.</li>
+  <li>Combine the files in a spreadsheet and remove duplicates. A person can appear in two groups, for example when their profile lists two locations; the Sales Navigator link or id is the safest column to check.</li>
+</ol>
+<p>Splitting by geography or headcount is usually the cleanest, because most people fall into exactly one value.</p>
+
+<h2>Method 3: save each search with ChiliCompass</h2>
+<p>ChiliCompass is a Chrome extension that saves what your Sales Navigator search shows you as CSV, Excel or JSON. It reads the results your browser already loads and presses Sales Navigator's own Next button, so it sees only what your seat can see.</p>
+<ol>
+  <li>Open a lead search, an account search or a lead list in Sales Navigator.</li>
+  <li>Open the ChiliCompass box at the bottom right of the page and press Start.</li>
+  <li>ChiliCompass goes through the pages at a steady pace and saves each row. A row it already saved is not saved twice.</li>
+  <li>Download the file as CSV, Excel or JSON.</li>
+</ol>
+<ul>
+  <li><strong>Pace:</strong> by default it waits 8 to 15 seconds between pages and takes a 2 to 4 minute break every 10 pages. A full 2,500-result search takes roughly 45 minutes. You can slow it down, but not below a safe floor.</li>
+  <li><strong>Stop and continue:</strong> stop at any time and keep what was saved; after a reload, open the same search and continue.</li>
+  <li><strong>Clear file names:</strong> the date, ChiliCompass and your search name, for example <code>2026-12-17_ChiliCompass_Site-Managers-Dubai.csv</code>.</li>
+  <li><strong>Free:</strong> up to 2,500 rows a day, with or without an account.</li>
+</ul>
+<p>ChiliCompass does not split searches for you. For a search over 2,500 results, use Method 2 and save each part.</p>
+<div class="cta">
+  <a class="button" href="/chilicompass/">About ChiliCompass</a>
+  <a class="button ghost" href="https://chilicompass.labuyo.app/">Open the dashboard</a>
+</div>
+
+<h2>What you get in the file</h2>
+<p>One row per person: full, first and last name, current title and company, company industry and location, when they started the role, location, connection degree, Premium and Open Profile flags, summary and the Sales Navigator link. Account searches give one row per company: name, industry, employee range and count, description and the Sales Navigator link. <a href="/chilicompass/">See every column</a>.</p>
+<div class="callout"><strong>No emails or phone numbers.</strong> Sales Navigator does not show them in search results, and ChiliCompass does not look them up elsewhere. To reach people by email, add an enrichment step after the export.</div>
+
+<h2>Keeping your LinkedIn account safe</h2>
+<p>LinkedIn does not publish a daily limit for Sales Navigator searches or page views. Its <a href="https://www.linkedin.com/help/sales-navigator/answer/a564226">commercial use limit</a> is counted per month, and LinkedIn says it cannot show how many searches or views you have left. Any daily number you read online, including ours, is a judgement, not a LinkedIn rule.</p>
+<p>What we do:</p>
+<ul>
+  <li><strong>2,500 rows a day.</strong> ChiliCompass stops there. It is the same daily number some other Sales Navigator exporters use, and keeps a day's paging close to what one person could do.</li>
+  <li><strong>Count every tool.</strong> If you exported 2,000 rows with another tool this morning, you have about 500 left for the day, whatever each tool shows.</li>
+  <li><strong>One export at a time.</strong> Running two tools, or two tabs, at once doubles the pace LinkedIn sees.</li>
+  <li><strong>Nothing but reading.</strong> ChiliCompass never messages, connects, follows or saves leads for you.</li>
+</ul>
+<div class="warn">LinkedIn's <a href="https://www.linkedin.com/legal/user-agreement">User Agreement</a> (section 8.2) does not allow software, browser plugins or add-ons that scrape or copy its services, and LinkedIn can restrict accounts. This applies to every export extension, including ChiliCompass. You use it at your own risk, and you are responsible for how you use the data, including data-protection and anti-spam rules. ChiliCompass is not made by, endorsed by or connected to LinkedIn.</div>
+
+<h2>Questions</h2>
+<h3>Which Sales Navigator plan do I need?</h3>
+<p>Any plan that lets you run searches. ChiliCompass saves what your own seat shows; it does not add results your plan cannot see.</p>
+<h3>Can I export a saved lead list?</h3>
+<p>Yes. Open the list and press Start. A list holds at most 1,000 leads, so one list fits in a single export.</p>
+<h3>Can I export more than 2,500 leads in one go?</h3>
+<p>Not from one search: Sales Navigator stops at 2,500. Split the search (Method 2) and save each part, on more than one day if the total passes 2,500 rows.</p>
+<h3>Where is my data kept?</h3>
+<p>Without an account, exports stay in your browser. If you sign in, they are saved to your account so you can download them again, and you can delete them at any time. See the <a href="/chilicompass/privacy/">privacy policy</a>.</p>
+
+<h2>How we checked</h2>
+<p>The limits above come from LinkedIn's help centre and User Agreement, read on 17 December 2026: <a href="https://www.linkedin.com/help/sales-navigator/answer/a106030">search results limit</a>, <a href="https://www.linkedin.com/help/linkedin/answer/a102031">exporting from Sales Navigator</a>, <a href="https://www.linkedin.com/help/linkedin/answer/49981">saving leads</a>, <a href="https://www.linkedin.com/help/sales-navigator/answer/a564226">commercial use limit</a>. ChiliCompass's pace and limits are its default settings. LinkedIn changes its plans and limits; if something here is out of date, write to <a href="mailto:support@labuyo.app">support@labuyo.app</a>.</p>
+<p>Exporting from Apollo.io instead? See <a href="/apollo-export-more-than-2500-leads/">how to export more than 2,500 leads from Apollo.io</a>.</p>
+</article>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Noel Manalungsung, trading as Labuyo</span>
+    <span>Labuyo · <a href="mailto:support@labuyo.app">support@labuyo.app</a> · <a href="/pricing/">Pricing</a> · <a href="/chilicompass/">ChiliCompass</a> · <a href="/export-sales-navigator-leads/">Sales Navigator export</a> · <a href="/apollo-export-more-than-2500-leads/">Export over 2,500</a> · <a href="/apollo-scraper-alternatives/">Alternatives</a> · <a href="/terms/">Terms</a> · <a href="/privacy/">Privacy</a> · <a href="/refunds/">Refunds</a></span>
+  </div>
+</footer>
+</body>
+</html>

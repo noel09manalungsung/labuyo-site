@@ -76,6 +76,40 @@ CHILI_LD = '''<script type="application/ld+json">
 </script>
 '''
 
+ARTICLE_STYLE = '''  .doc h2 { font-size: 22px; margin: 34px 0 10px; letter-spacing: -0.3px; }
+  .doc h3 { font-size: 17px; margin: 22px 0 6px; }
+  .doc .lead { font-size: 18px; margin: 10px 0 22px; max-width: none; }
+  .doc ol li, .doc ul li { margin: 8px 0; }
+  .doc .callout { background: var(--tint); border-radius: 12px; padding: 16px 18px; margin: 18px 0; }
+  .doc .warn { background: var(--ground); border: 1px solid var(--line); border-radius: 12px;
+    padding: 16px 18px; margin: 18px 0; }
+  .doc .cta { display: flex; gap: 12px; flex-wrap: wrap; margin: 22px 0 6px; }
+  .doc table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 15px; }
+  .doc th, .doc td { text-align: left; border-bottom: 1px solid var(--line); padding: 9px 8px;
+    vertical-align: top; }
+  .doc th { color: var(--muted); font-weight: 600; }
+  .doc code { background: var(--ground); padding: 1px 6px; border-radius: 6px; font-size: 14px; }
+'''
+
+GUIDE_TITLE = 'Export Sales Navigator leads to CSV or Excel'
+GUIDE_DESCRIPTION = ('Sales Navigator has no export button. What LinkedIn offers, the 2,500 and '
+                     '1,000 result limits, how to split a big search, and how to save it safely.')
+GUIDE_LD = '''<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How to export LinkedIn Sales Navigator leads to CSV or Excel",
+  "description": "What LinkedIn offers, the 2,500 and 1,000 result limits, how to split a big search, and how to save it to a file safely.",
+  "image": "https://labuyo.app/og-chilicompass.png",
+  "datePublished": "2026-12-17T18:00:00+04:00",
+  "dateModified": "2026-12-17T18:00:00+04:00",
+  "author": { "@type": "Organization", "name": "Labuyo", "url": "https://labuyo.app/" },
+  "publisher": { "@type": "Organization", "name": "Labuyo", "url": "https://labuyo.app/", "logo": { "@type": "ImageObject", "url": "https://labuyo.app/logo.png" } },
+  "mainEntityOfPage": "https://labuyo.app/export-sales-navigator-leads/"
+}
+</script>
+'''
+
 
 def inline(text):
     text = html.escape(text, quote=False)
@@ -119,7 +153,7 @@ def between(text, start, end):
 
 
 def write_page(template, folder, title, description, extra_style, main_html, *,
-               image='og.png', head_extra=''):
+               image='og.png', head_extra='', og_type='website'):
     style = between(template, '<style>', '</style>').replace('</style>', extra_style + '</style>')
     url = f'https://labuyo.app/{folder}/'
     page = f'''<!doctype html>
@@ -133,7 +167,7 @@ def write_page(template, folder, title, description, extra_style, main_html, *,
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{description}">
 <meta property="og:url" content="{url}">
-<meta property="og:type" content="website">
+<meta property="og:type" content="{og_type}">
 <meta property="og:site_name" content="Labuyo">
 <meta property="og:image" content="https://labuyo.app/{image}">
 <meta name="twitter:card" content="summary_large_image">
@@ -193,6 +227,9 @@ def main():
                CHILI_DESCRIPTION, PRICING_STYLE + PRODUCT_STYLE,
                read(SITE + '/tools/chilicompass-body.html'),
                image='og-chilicompass.png', head_extra=CHILI_LD)
+    write_page(template, 'export-sales-navigator-leads', GUIDE_TITLE, GUIDE_DESCRIPTION,
+               DOC_STYLE + ARTICLE_STYLE, read(SITE + '/tools/sales-navigator-guide-body.html'),
+               image='og-chilicompass.png', head_extra=GUIDE_LD, og_type='article')
 
 
 if __name__ == '__main__':

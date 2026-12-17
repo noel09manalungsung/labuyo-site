@@ -1,0 +1,90 @@
+<main class="wrap" style="background:var(--ground);border-radius:20px;padding-top:24px;padding-bottom:8px">
+<article class="doc">
+<h1>How to export LinkedIn Sales Navigator leads to CSV or Excel</h1>
+<p class="note" style="margin:0">By Labuyo, the makers of ChiliCompass · Updated <time datetime="2026-12-17">17 December 2026</time></p>
+<p class="lead">Sales Navigator has no export button. Here is what LinkedIn does offer, how many results one search can give you, how to split a big search, and how to save the results to a file without putting your account at more risk than you need to.</p>
+
+<h2>Can you export leads from Sales Navigator?</h2>
+<p>Not to a file. LinkedIn's help centre says Sales Navigator <a href="https://www.linkedin.com/help/linkedin/answer/a102031">does not offer a way to export lead or account information</a> to a CSV or Excel file, on any plan.</p>
+<p>What LinkedIn offers instead:</p>
+<ul>
+  <li><strong>CRM Sync</strong>, on the Advanced Plus plan only. It connects Sales Navigator to a CRM such as Salesforce, Microsoft Dynamics or HubSpot. It moves information between the two systems; it does not give you a spreadsheet.</li>
+  <li><strong>CSV upload</strong>, on Advanced and Advanced Plus. This goes the other way: you upload a list of your accounts into Sales Navigator.</li>
+</ul>
+<p>So if you work on Core or Advanced, or you want a file rather than a CRM, you either copy results by hand or use a browser extension.</p>
+
+<h2>How many results one search can give you</h2>
+<p>Whatever tool you use, it can only reach what Sales Navigator lets you see. LinkedIn <a href="https://www.linkedin.com/help/sales-navigator/answer/a106030">limits how far you can page through a search</a>, and <a href="https://www.linkedin.com/help/linkedin/answer/49981">how many leads a list can hold</a>:</p>
+<table>
+  <tr><th>What</th><th>Most you can see</th></tr>
+  <tr><td>Lead search</td><td>2,500 results: 100 pages of 25</td></tr>
+  <tr><td>Account (company) search</td><td>1,000 results: 40 pages of 25</td></tr>
+  <tr><td>One lead list</td><td>1,000 leads</td></tr>
+  <tr><td>All saved leads</td><td>10,000 leads in total</td></tr>
+</table>
+<p>If your filters match 8,000 people, the search still stops at page 100. The other 5,500 are in Sales Navigator, but this search will never show them.</p>
+
+<h2>Method 1: copy by hand</h2>
+<p>For a few dozen leads, copying names, titles and companies into a spreadsheet works. Past that it is slow: one page holds 25 people, so 1,000 leads is 40 pages of copying, and it is easy to skip a row or a page.</p>
+
+<h2>Method 2: split a big search into smaller ones</h2>
+<p>To get past the 2,500 limit, split one big search into several that each stay under it, and export each one:</p>
+<ol>
+  <li>Set your filters as usual and note the result count.</li>
+  <li>Add one more filter that divides the results into groups, such as <strong>Geography</strong> (one country or region at a time), <strong>Company headcount</strong> (1-10, 11-50, 51-200 and so on) or <strong>Seniority level</strong>.</li>
+  <li>Check that each group shows fewer than 2,500 results (1,000 for account searches). Split a group again if it does not.</li>
+  <li>Save or export each group.</li>
+  <li>Combine the files in a spreadsheet and remove duplicates. A person can appear in two groups, for example when their profile lists two locations; the Sales Navigator link or id is the safest column to check.</li>
+</ol>
+<p>Splitting by geography or headcount is usually the cleanest, because most people fall into exactly one value.</p>
+
+<h2>Method 3: save each search with ChiliCompass</h2>
+<p>ChiliCompass is a Chrome extension that saves what your Sales Navigator search shows you as CSV, Excel or JSON. It reads the results your browser already loads and presses Sales Navigator's own Next button, so it sees only what your seat can see.</p>
+<ol>
+  <li>Open a lead search, an account search or a lead list in Sales Navigator.</li>
+  <li>Open the ChiliCompass box at the bottom right of the page and press Start.</li>
+  <li>ChiliCompass goes through the pages at a steady pace and saves each row. A row it already saved is not saved twice.</li>
+  <li>Download the file as CSV, Excel or JSON.</li>
+</ol>
+<ul>
+  <li><strong>Pace:</strong> by default it waits 8 to 15 seconds between pages and takes a 2 to 4 minute break every 10 pages. A full 2,500-result search takes roughly 45 minutes. You can slow it down, but not below a safe floor.</li>
+  <li><strong>Stop and continue:</strong> stop at any time and keep what was saved; after a reload, open the same search and continue.</li>
+  <li><strong>Clear file names:</strong> the date, ChiliCompass and your search name, for example <code>2026-12-17_ChiliCompass_Site-Managers-Dubai.csv</code>.</li>
+  <li><strong>Free:</strong> up to 2,500 rows a day, with or without an account.</li>
+</ul>
+<p>ChiliCompass does not split searches for you. For a search over 2,500 results, use Method 2 and save each part.</p>
+<div class="cta">
+  <a class="button" href="/chilicompass/">About ChiliCompass</a>
+  <a class="button ghost" href="https://chilicompass.labuyo.app/">Open the dashboard</a>
+</div>
+
+<h2>What you get in the file</h2>
+<p>One row per person: full, first and last name, current title and company, company industry and location, when they started the role, location, connection degree, Premium and Open Profile flags, summary and the Sales Navigator link. Account searches give one row per company: name, industry, employee range and count, description and the Sales Navigator link. <a href="/chilicompass/">See every column</a>.</p>
+<div class="callout"><strong>No emails or phone numbers.</strong> Sales Navigator does not show them in search results, and ChiliCompass does not look them up elsewhere. To reach people by email, add an enrichment step after the export.</div>
+
+<h2>Keeping your LinkedIn account safe</h2>
+<p>LinkedIn does not publish a daily limit for Sales Navigator searches or page views. Its <a href="https://www.linkedin.com/help/sales-navigator/answer/a564226">commercial use limit</a> is counted per month, and LinkedIn says it cannot show how many searches or views you have left. Any daily number you read online, including ours, is a judgement, not a LinkedIn rule.</p>
+<p>What we do:</p>
+<ul>
+  <li><strong>2,500 rows a day.</strong> ChiliCompass stops there. It is the same daily number some other Sales Navigator exporters use, and keeps a day's paging close to what one person could do.</li>
+  <li><strong>Count every tool.</strong> If you exported 2,000 rows with another tool this morning, you have about 500 left for the day, whatever each tool shows.</li>
+  <li><strong>One export at a time.</strong> Running two tools, or two tabs, at once doubles the pace LinkedIn sees.</li>
+  <li><strong>Nothing but reading.</strong> ChiliCompass never messages, connects, follows or saves leads for you.</li>
+</ul>
+<div class="warn">LinkedIn's <a href="https://www.linkedin.com/legal/user-agreement">User Agreement</a> (section 8.2) does not allow software, browser plugins or add-ons that scrape or copy its services, and LinkedIn can restrict accounts. This applies to every export extension, including ChiliCompass. You use it at your own risk, and you are responsible for how you use the data, including data-protection and anti-spam rules. ChiliCompass is not made by, endorsed by or connected to LinkedIn.</div>
+
+<h2>Questions</h2>
+<h3>Which Sales Navigator plan do I need?</h3>
+<p>Any plan that lets you run searches. ChiliCompass saves what your own seat shows; it does not add results your plan cannot see.</p>
+<h3>Can I export a saved lead list?</h3>
+<p>Yes. Open the list and press Start. A list holds at most 1,000 leads, so one list fits in a single export.</p>
+<h3>Can I export more than 2,500 leads in one go?</h3>
+<p>Not from one search: Sales Navigator stops at 2,500. Split the search (Method 2) and save each part, on more than one day if the total passes 2,500 rows.</p>
+<h3>Where is my data kept?</h3>
+<p>Without an account, exports stay in your browser. If you sign in, they are saved to your account so you can download them again, and you can delete them at any time. See the <a href="/chilicompass/privacy/">privacy policy</a>.</p>
+
+<h2>How we checked</h2>
+<p>The limits above come from LinkedIn's help centre and User Agreement, read on 17 December 2026: <a href="https://www.linkedin.com/help/sales-navigator/answer/a106030">search results limit</a>, <a href="https://www.linkedin.com/help/linkedin/answer/a102031">exporting from Sales Navigator</a>, <a href="https://www.linkedin.com/help/linkedin/answer/49981">saving leads</a>, <a href="https://www.linkedin.com/help/sales-navigator/answer/a564226">commercial use limit</a>. ChiliCompass's pace and limits are its default settings. LinkedIn changes its plans and limits; if something here is out of date, write to <a href="mailto:support@labuyo.app">support@labuyo.app</a>.</p>
+<p>Exporting from Apollo.io instead? See <a href="/apollo-export-more-than-2500-leads/">how to export more than 2,500 leads from Apollo.io</a>.</p>
+</article>
+</main>
