@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChiliCompass privacy policy · Labuyo</title>
+<meta name="description" content="What ChiliCompass collects, why, who handles it, and how to delete it.">
+<link rel="canonical" href="https://labuyo.app/chilicompass/privacy/">
+<meta property="og:title" content="ChiliCompass privacy policy">
+<meta property="og:description" content="What ChiliCompass collects, why, who handles it, and how to delete it.">
+<meta property="og:url" content="https://labuyo.app/chilicompass/privacy/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Labuyo">
+<meta property="og:image" content="https://labuyo.app/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+  :root { --red: #D0262D; --red-dark: #A91D23; --red-bright: #F0444B; --tint: #FDECEC;
+    --ink: #17171A; --muted: #55555C; --ground: #F6F6F7; --line: #ECECEF; --green: #2F8A3E; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--ink); background: #fff; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  a { color: var(--red-dark); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  header { padding: 20px 0; }
+  header .wrap, .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 22px;
+    letter-spacing: -0.3px; color: var(--ink); text-decoration: none; }
+  .nav a { color: var(--muted); text-decoration: none; font-size: 15px; font-weight: 500; }
+  .nav a:hover { color: var(--ink); }
+  .nav { gap: 24px; }
+
+  .hero { padding: 56px 0 72px; }
+  .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 48px; align-items: center; }
+  .eyebrow { display: inline-block; background: var(--tint); color: var(--red-dark); font-weight: 600;
+    font-size: 13px; padding: 5px 12px; border-radius: 999px; margin-bottom: 18px; }
+  h1 { font-size: 54px; line-height: 1.05; letter-spacing: -1.6px; margin: 0 0 18px; }
+  h1 em { font-style: normal; color: var(--red); }
+  .lead { font-size: 19px; color: var(--muted); margin: 0 0 28px; max-width: 560px; }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .button { display: inline-block; background: var(--red); color: #fff; text-decoration: none;
+    font-weight: 600; font-size: 15px; padding: 13px 22px; border-radius: 10px; }
+  .button:hover { background: var(--red-dark); }
+  .button.ghost { background: #fff; color: var(--red-dark); border: 1px solid #F3C2C4; padding: 12px 21px; }
+  .button.ghost:hover { background: var(--tint); }
+  .hero-art { position: relative; display: grid; place-items: center; aspect-ratio: 1; max-width: 400px;
+    justify-self: center; width: 100%; }
+  .hero-art::before { content: ""; position: absolute; inset: 6%; border-radius: 50%;
+    background: radial-gradient(circle at 40% 35%, #FFF4F4 0%, var(--tint) 55%, #F9D7D8 100%); }
+  .hero-art svg { position: relative; width: 72%; height: auto; }
+
+  section.band { padding: 80px 0; }
+  section.band.grey { background: var(--ground); }
+  .section-head { max-width: 640px; margin-bottom: 36px; }
+  .section-head h2 { font-size: 34px; letter-spacing: -0.8px; line-height: 1.15; margin: 0 0 10px; }
+  .section-head p { color: var(--muted); font-size: 17px; margin: 0; }
+
+  .app { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; background: #fff;
+    border: 1px solid var(--line); border-radius: 20px; padding: 36px; align-items: center; }
+  .app-head { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+  .app-head h3 { margin: 0; font-size: 26px; letter-spacing: -0.4px; }
+  .app-head span { color: var(--muted); font-size: 14px; }
+  .app p { margin: 0 0 14px; }
+  .checks { list-style: none; padding: 0; margin: 0 0 22px; }
+  .checks li { position: relative; padding-left: 28px; margin: 8px 0; }
+  .checks li::before { content: ""; position: absolute; left: 0; top: 4px; width: 18px; height: 18px;
+    border-radius: 50%; background: var(--tint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.5l2.5 2.5L13 6.5' fill='none' stroke='%23A91D23' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat; }
+  .note { color: var(--muted); font-size: 13px; margin: 16px 0 0; }
+
+  .mock { background: var(--ground); border: 1px solid var(--line); border-radius: 14px; padding: 18px;
+    font-size: 13px; box-shadow: 0 18px 40px -24px rgba(23, 23, 26, .35); }
+  .mock-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .mock-top strong { font-size: 14px; }
+  .dots { display: flex; gap: 5px; }
+  .dots i { width: 8px; height: 8px; border-radius: 50%; background: #D9D9DE; display: block; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #fff;
+    border: 1px solid var(--line); border-radius: 10px; padding: 11px 12px; margin-top: 8px; }
+  .row .name { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .row .meta { color: var(--muted); font-size: 12px; }
+  .chip { font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+  .chip.done { background: #DCFCE7; color: #166534; }
+  .chip.running { background: #E8F0FE; color: #1A4FAF; }
+  .bar { height: 5px; background: var(--line); border-radius: 999px; margin-top: 7px; overflow: hidden; }
+  .bar div { height: 100%; width: 62%; background: var(--red); }
+
+  .plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; max-width: 760px; }
+  .plan { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 26px; }
+  .plan.pro { border-color: #F3C2C4; box-shadow: 0 0 0 3px var(--tint); }
+  .plan h3 { margin: 0 0 6px; font-size: 17px; }
+  .plan .price { font-size: 34px; font-weight: 800; letter-spacing: -0.8px; }
+  .plan .price small { font-size: 15px; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+  .plan ul { padding-left: 18px; margin: 14px 0 0; color: var(--muted); }
+  .plan li { margin: 5px 0; }
+
+  .principles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .principle { border-top: 3px solid var(--red); padding-top: 16px; }
+  .principle h3 { margin: 0 0 6px; font-size: 18px; }
+  .principle p { margin: 0; color: var(--muted); }
+
+  .story { display: grid; grid-template-columns: auto 1fr; gap: 36px; align-items: center; }
+  .story svg { width: 140px; height: auto; }
+  .story h2 { font-size: 30px; letter-spacing: -0.6px; margin: 0 0 10px; }
+  .story p { margin: 0 0 10px; color: var(--muted); font-size: 17px; max-width: 640px; }
+
+  .contact { background: var(--ink); color: #fff; border-radius: 20px; padding: 44px;
+    display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  .contact h2 { margin: 0 0 6px; font-size: 28px; letter-spacing: -0.5px; }
+  .contact p { margin: 0; color: #C8C8CE; }
+  .contact .button { background: var(--red-bright); color: var(--ink); }
+  .contact .button:hover { background: #fff; }
+
+  footer { border-top: 1px solid var(--line); padding: 26px 0 40px; color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+  @media (max-width: 860px) {
+    h1 { font-size: 40px; letter-spacing: -1px; }
+    .hero { padding: 24px 0 48px; }
+    .hero .wrap, .app, .story { grid-template-columns: minmax(0, 1fr); }
+    .hero-art { max-width: 260px; order: -1; }
+    .principles, .plans { grid-template-columns: minmax(0, 1fr); }
+    .app, .contact { padding: 26px; }
+    .nav a.hide-sm { display: none; }
+    .story svg { width: 96px; }
+    section.band { padding: 56px 0; }
+  }
+  .doc { background: #fff; border: 1px solid var(--line); border-radius: 16px;
+    padding: 32px; margin: 8px 0 48px; overflow-wrap: break-word; }
+  .doc h1 { margin: 0 0 4px; font-size: 30px; letter-spacing: -0.5px; line-height: 1.2; }
+  .doc h2 { font-size: 19px; margin: 28px 0 8px; }
+  .doc li { margin: 6px 0; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">
+      <svg width="36" height="36" viewBox="0 0 64 64" aria-hidden="true"><path d="M24.5 44C23.5 32 27 19 36.5 7.5c3 9.5 4.5 22.5 3 35.5-.5 4.5-4 7-7.5 7s-7-2-7.5-6z" fill="#D0262D"/><path d="M22 47c2-2.5 4.5-2.5 6-.5 1.5-2.5 6.5-2.5 8 0 1.5-2 4-2 6 .5-1.5 5.5-18.5 5.5-20 0z" fill="#2F8A3E"/><path d="M32 51.5c.4 3.5-1 7-4.5 9.5" fill="none" stroke="#2F8A3E" stroke-width="3" stroke-linecap="round"/></svg>
+      Labuyo
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="/#apps">Apps</a>
+      <a href="/pricing/">Pricing</a>
+      <a href="/#about" class="hide-sm">About</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap" style="background:var(--ground);border-radius:20px;padding-top:24px;padding-bottom:8px">
+<article class="doc">
+<h1>ChiliCompass privacy policy</h1>
+<p>Last updated: 17 December 2026</p>
+<p>This policy covers the ChiliCompass browser extension, the ChiliCompass dashboard at chilicompass.labuyo.app and the ChiliCompass pages on labuyo.app. It explains what we collect, why, who handles it, how long it is kept and how to delete it.</p>
+<h2>1. Who we are</h2>
+<p>ChiliCompass is made by Noel Manalungsung, trading as Labuyo ("Labuyo", "we"), based in Dubai, United Arab Emirates. For any privacy question or request, email <a href="mailto:support@labuyo.app">support@labuyo.app</a>. ChiliCompass is not affiliated with, or endorsed by, LinkedIn.</p>
+<h2>2. What we collect</h2>
+<ul><li><strong>Leads and companies you export.</strong> When you press Start on a LinkedIn Sales Navigator search or lead list, ChiliCompass reads the results Sales Navigator shows you. For each person: name, current job titles and companies, start date and description of the current role, location, connection degree, Premium and Open Profile flags, profile summary, Sales Navigator and LinkedIn member reference numbers, the link to their Sales Navigator page and their profile picture link. For their company: name, industry, location, LinkedIn company number and logo link. For a company search: company name, industry, size, description, LinkedIn company number, link and logo link, and whether you saved it. ChiliCompass does not find or show email addresses or phone numbers.</li><li><strong>Details of each export.</strong> Its name, whether it holds people or companies, whether it came from a people search, company search or lead list, the address of the search, its status, row counts and times.</li><li><strong>Your account.</strong> Your email address, a hashed password (we cannot read the password itself), when you signed up and last signed in, and technical sign-in records such as IP address and browser type. If you sign in with Google, we receive your email address, name and profile picture from Google instead of a password; we use them only for your account.</li><li><strong>Messages you send us.</strong> Your email address and what you write to support.</li><li><strong>Server logs.</strong> Our hosting providers may log IP address, browser type and the page requested when you visit our sites.</li></ul>
+<p>Without an account, your exports stay in your browser and are not sent to us. If you sign in, your exports are uploaded to your account so you can download them from any browser.</p>
+<h2>3. What we do not collect</h2>
+<p>ChiliCompass does not collect your browsing history, your LinkedIn password, your LinkedIn cookies or your messages, and does not read other websites. The extension runs only on LinkedIn Sales Navigator pages (linkedin.com/sales) and the ChiliCompass dashboard. It sends no requests to LinkedIn of its own: it reads the results LinkedIn already loads for you and clicks LinkedIn's own Next button. We use no analytics, advertising or tracking.</p>
+<h2>4. Why we use it, and our legal basis</h2>
+<ul><li><strong>To provide ChiliCompass</strong> (your account, saving and downloading exports): needed for our contract with you.</li><li><strong>To apply storage limits, keep the service secure and prevent misuse:</strong> our legitimate interest in running a fair and safe service.</li><li><strong>To send service emails</strong> (confirming your address, sign-in and password links, important changes): needed for our contract with you. We do not send marketing emails.</li><li><strong>To answer your messages:</strong> our legitimate interest in helping people who contact us.</li></ul>
+<p>You need to give an email address to have an account. You can use ChiliCompass without one. We make no automated decisions about you that have legal or similarly significant effects.</p>
+<h2>5. Who is responsible for the leads you export</h2>
+<ul><li><strong>You are the controller.</strong> You choose which people to export and what you do with their details. You are responsible for having a lawful basis, telling those people what the law requires, honouring their rights and following anti-spam rules.</li><li><strong>Labuyo is your processor.</strong> If you sign in, we store the leads only so you can view and download them, on your instructions. We do not use them for ourselves, combine them with other customers' data or sell them. The data processing agreement at <a href="/chilicompass/dpa/">labuyo.app/chilicompass/dpa</a> sets out these terms in full.</li></ul>
+<p>For your own account and support data, Labuyo is the controller.</p>
+<h2>6. If your details are in a customer's export</h2>
+<p>A ChiliCompass customer may have saved your business profile details from LinkedIn Sales Navigator. The customer decides how they are used, so contact them first if you know who they are. You can also email <a href="mailto:support@labuyo.app">support@labuyo.app</a>, and we will pass your request to the customer where we can identify them and help them answer it. To change what LinkedIn itself shows about you, edit your LinkedIn profile or contact LinkedIn.</p>
+<h2>7. Who we share it with</h2>
+<p>We do not sell personal data. We share it only with the providers that run ChiliCompass:</p>
+<ul><li><strong>Supabase:</strong> database and sign-in.</li><li><strong>Google:</strong> sign-in, only if you choose "Continue with Google".</li><li><strong>GitHub:</strong> hosting of the dashboard and labuyo.app.</li><li><strong>Cloudflare:</strong> the labuyo.app domain, sending our service emails and forwarding support emails.</li><li><strong>Our email provider:</strong> the mailbox where support messages arrive.</li></ul>
+<p>We may also disclose data if the law requires it, or to a new owner if the business is sold, after telling you.</p>
+<h2>8. Where it is stored</h2>
+<ul><li>In your browser: the extension's storage on your own computer.</li><li>For signed-in users: a Supabase database in Tokyo, Japan.</li><li>We work from the United Arab Emirates, and our providers may handle data in other countries, including the United States and the United Kingdom.</li></ul>
+<p>Where the law requires protection for data sent to another country, we rely on an adequacy decision or on standard contractual clauses. Email us to ask about the one that applies.</p>
+<h2>9. How long we keep it</h2>
+<ul><li><strong>Exports and leads in your account:</strong> until you delete the export or your account. An account can store up to 10,000 rows.</li><li><strong>Exports in your browser:</strong> until you remove them or uninstall the extension.</li><li><strong>Account records:</strong> until you delete your account.</li><li><strong>Support emails:</strong> up to 2 years after the last message, unless we need them longer for a legal claim.</li><li><strong>Server logs and backups:</strong> for the limited period set by each provider.</li></ul>
+<h2>10. Deleting your data</h2>
+<ul><li><strong>One export:</strong> press Delete next to it on the dashboard.</li><li><strong>Everything:</strong> on the dashboard, open Account, then Delete account. This removes your account and every export and lead stored with it, and cannot be undone.</li><li><strong>In your browser:</strong> uninstalling the extension removes what it stored there.</li></ul>
+<p>If you cannot sign in, email <a href="mailto:support@labuyo.app">support@labuyo.app</a> from the address on the account and we will delete it for you.</p>
+<h2>11. Your rights</h2>
+<p>Depending on where you live, you can ask us to:</p>
+<ul><li>give you a copy of your data, or send it in a format you can reuse;</li><li>correct data that is wrong;</li><li>delete your data;</li><li>limit how we use it, or stop using it where we rely on legitimate interest.</li></ul>
+<p>Where we rely on your consent, you can withdraw it at any time. Email <a href="mailto:support@labuyo.app">support@labuyo.app</a>. We answer within one month and may ask you to confirm that the account is yours. Using these rights is free. You can also complain to the data protection authority where you live.</p>
+<h2>12. Cookies and browser storage</h2>
+<p>We set no advertising or analytics cookies. The dashboard uses your browser's storage to keep you signed in and remember choices such as file type. The extension uses its own storage for exports, settings, your sign-in, your acceptance of the risk notice and a count of the rows exported today, used for the 2,500-rows-a-day limit. The count never leaves your browser.</p>
+<h2>13. Security</h2>
+<p>Data is sent over HTTPS. Database rules let each signed-in customer reach only their own exports and leads, and passwords are stored hashed. No system is completely secure; if a breach puts your data at risk, we will tell you and the authorities as the law requires.</p>
+<h2>14. Children</h2>
+<p>ChiliCompass is a business tool for people aged 18 and over. We do not knowingly collect account data from children. If you think a child has an account, email us and we will delete it.</p>
+<h2>15. Chrome Web Store Limited Use</h2>
+<p>The use of information received from Google APIs and collected by this extension will adhere to the Chrome Web Store User Data Policy, including the Limited Use requirements. In particular, ChiliCompass:</p>
+<ul><li>uses the data only to provide its single purpose: exporting the leads or companies your Sales Navigator search shows you, and letting you download them;</li><li>does not transfer it to others except as needed to provide that purpose, to comply with the law, or as part of a merger or sale of the business, with notice to you;</li><li>does not use or transfer it for advertising, including personalised advertising;</li><li>does not use or transfer it to determine credit-worthiness or for lending; and</li><li>does not allow humans to read it, except with your consent, for security reasons, to comply with the law, or when it is aggregated and anonymised for internal operations.</li></ul>
+<h2>16. Changes</h2>
+<p>If we change this policy, we will update this page and its date. If we change what ChiliCompass collects, we will also tell you in the extension before the change takes effect.</p>
+<h2>Contact</h2>
+<p>Noel Manalungsung, trading as Labuyo<br>JLT Cluster, Dubai, United Arab Emirates<br><a href="mailto:support@labuyo.app">support@labuyo.app</a><br><a href="tel:+971521559650">+971 52 155 9650</a></p>
+</article>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Noel Manalungsung, trading as Labuyo</span>
+    <span>Labuyo · <a href="mailto:support@labuyo.app">support@labuyo.app</a> · <a href="/pricing/">Pricing</a> · <a href="/chilicompass/">ChiliCompass</a> · <a href="/apollo-export-more-than-2500-leads/">Export over 2,500</a> · <a href="/apollo-scraper-alternatives/">Alternatives</a> · <a href="/terms/">Terms</a> · <a href="/privacy/">Privacy</a> · <a href="/refunds/">Refunds</a></span>
+  </div>
+</footer>
+</body>
+</html>

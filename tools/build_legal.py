@@ -1,7 +1,10 @@
 """Build the pricing, terms, privacy and refund pages of the Labuyo studio site.
 
 Sources: tools/pricing-body.html, and terms-of-service.md, privacy-policy.md,
-refund-policy.md and data-processing-agreement.md in apollo-exporter/docs. The header, footer and style come from index.html.
+refund-policy.md and data-processing-agreement.md in apollo-exporter/docs (SpiceStack).
+ChiliCompass: tools/chilicompass-body.html, and terms-of-service.md, privacy-policy.md and
+data-processing-agreement.md in chilicompass/docs, published under /chilicompass/.
+The header, footer and style come from index.html.
 Run after editing any of them: python3 tools/build_legal.py
 """
 import html
@@ -11,6 +14,7 @@ import re
 HOME = os.path.expanduser('~')
 SITE = HOME + '/Documents/Github/labuyo-site'
 DOCS = HOME + '/Documents/Github/apollo-exporter/docs'
+CHILI_DOCS = HOME + '/Documents/Github/chilicompass/docs'
 
 DOC_STYLE = '''  .doc { background: #fff; border: 1px solid var(--line); border-radius: 16px;
     padding: 32px; margin: 8px 0 48px; overflow-wrap: break-word; }
@@ -55,7 +59,9 @@ def inline(text):
     text = text.replace('support@labuyo.app',
                         '<a href="mailto:support@labuyo.app">support@labuyo.app</a>')
     text = text.replace('+971 52 155 9650', '<a href="tel:+971521559650">+971 52 155 9650</a>')
-    return re.sub(r'labuyo\.app/(privacy|pricing|refunds|terms|dpa)',
+    text = re.sub(r'(?<![/\w])labuyo\.app/chilicompass/(privacy|terms|dpa)/?',
+                  r'<a href="/chilicompass/\1/">labuyo.app/chilicompass/\1</a>', text)
+    return re.sub(r'(?<![/\w])labuyo\.app/(privacy|pricing|refunds|terms|dpa)',
                   r'<a href="/\1/">labuyo.app/\1</a>', text)
 
 
@@ -137,8 +143,17 @@ def main():
         ('data-processing-agreement.md', 'dpa', 'SpiceStack Data Processing Agreement',
          'How Labuyo processes the leads you save in SpiceStack, as your processor.'),
     ]
-    for source, folder, title, description in legal:
-        body = convert(read(f'{DOCS}/{source}'))
+    chili = [
+        ('privacy-policy.md', 'chilicompass/privacy', 'ChiliCompass privacy policy',
+         'What ChiliCompass collects, why, who handles it, and how to delete it.'),
+        ('terms-of-service.md', 'chilicompass/terms', 'ChiliCompass Terms of Service',
+         'The terms for using the ChiliCompass extension and dashboard.'),
+        ('data-processing-agreement.md', 'chilicompass/dpa', 'ChiliCompass Data Processing Agreement',
+         'How Labuyo processes the leads you save in ChiliCompass, as your processor.'),
+    ]
+    pages = [(DOCS, *page) for page in legal] + [(CHILI_DOCS, *page) for page in chili]
+    for docs, source, folder, title, description in pages:
+        body = convert(read(f'{docs}/{source}'))
         article = ('<main class="wrap" style="background:var(--ground);border-radius:20px;'
                    'padding-top:24px;padding-bottom:8px">\n<article class="doc">\n'
                    f'<h1>{title}</h1>\n{body}\n</article>\n</main>')
@@ -147,6 +162,10 @@ def main():
                'SpiceStack is free for 100 leads a day. Pro has no daily limit: $19 a month or '
                '$190 a year, with a 14-day money-back guarantee.',
                PRICING_STYLE, read(SITE + '/tools/pricing-body.html'))
+    write_page(template, 'chilicompass', 'ChiliCompass: export Sales Navigator searches to a file',
+               'ChiliCompass exports your LinkedIn Sales Navigator people searches, lead lists and '
+               'company searches to CSV, Excel or JSON. Free, up to 2,500 rows a day.',
+               '', read(SITE + '/tools/chilicompass-body.html'))
 
 
 if __name__ == '__main__':
