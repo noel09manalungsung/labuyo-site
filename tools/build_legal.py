@@ -147,6 +147,10 @@ def convert(md):
     return '\n'.join(out)
 
 
+# Public site tag for Cloudflare Web Analytics (not a secret: it is meant to be in the page).
+BEACON = ("""<!-- Cloudflare Web Analytics: no cookies; see the privacy policy, section 12 --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "845c52b935d14131b5dbf857398b2382"}'></script>""" + '\n')
+
+
 def between(text, start, end):
     first = text.index(start)
     return text[first:text.index(end, first) + len(end)]
@@ -178,7 +182,7 @@ def write_page(template, folder, title, description, extra_style, main_html, *,
 {between(template, '<header>', '</header>')}
 {main_html.strip()}
 {between(template, '<footer>', '</footer>')}
-</body>
+{BEACON}</body>
 </html>
 '''
     os.makedirs(f'{SITE}/{folder}', exist_ok=True)
