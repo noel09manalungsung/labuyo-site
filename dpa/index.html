@@ -99,7 +99,8 @@
   .principle p { margin: 0; color: var(--muted); }
 
   .story { display: grid; grid-template-columns: auto 1fr; gap: 36px; align-items: center; }
-  .story svg { width: 140px; height: auto; }
+  .story svg { width: 140px; height: auto; transform-origin: 50% 85%;
+    animation: sway 7s ease-in-out infinite; }
   .story h2 { font-size: 30px; letter-spacing: -0.6px; margin: 0 0 10px; }
   .story p { margin: 0 0 10px; color: var(--muted); font-size: 17px; max-width: 640px; }
 
@@ -124,12 +125,69 @@
     .story svg { width: 96px; }
     section.band { padding: 56px 0; }
   }
+  /* Motion. Everything below is off for "reduce motion" (end of this block). Scroll reveals need
+     the "motion" class, which the head script sets only when the browser can run them. */
+  @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  @keyframes sway { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg) translateY(-2px); } }
+  @keyframes glow { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.045); } }
+  @keyframes heat { 0% { opacity: 0; transform: translateY(4px); } 35% { opacity: .55; }
+    100% { opacity: 0; transform: translateY(-10px); } }
+  @keyframes underline { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes progress { from { width: 34%; } to { width: 88%; } }
+  @keyframes ping { from { box-shadow: 0 0 0 0 rgba(26, 79, 175, .5); }
+    to { box-shadow: 0 0 0 6px rgba(26, 79, 175, 0); } }
+
+  .hero .wrap > div:first-child > * { animation: rise .7s cubic-bezier(.2, .7, .2, 1) both; }
+  .hero .wrap > div:first-child > :nth-child(2) { animation-delay: .08s; }
+  .hero .wrap > div:first-child > :nth-child(3) { animation-delay: .16s; }
+  .hero .wrap > div:first-child > :nth-child(4) { animation-delay: .24s; }
+  .hero-art { animation: rise .9s .1s cubic-bezier(.2, .7, .2, 1) both; }
+  .hero-art::before { animation: glow 5s ease-in-out infinite; }
+  .hero-art .chili { transform-box: fill-box; transform-origin: 50% 90%; animation: sway 6s ease-in-out infinite; }
+  .hero-art .heat path { transform-box: fill-box; animation: heat 3.6s ease-out infinite; }
+  .hero-art .heat path:nth-child(2) { animation-delay: 1.2s; }
+  .hero-art .heat path:nth-child(3) { animation-delay: 2.4s; }
+  h1 em { position: relative; white-space: nowrap; }
+  h1 em::after { content: ""; position: absolute; z-index: -1; left: -.04em; right: -.04em; bottom: .1em;
+    height: .3em; border-radius: .08em; background: #FAD9DA; transform-origin: left;
+    animation: underline .9s .55s cubic-bezier(.2, .7, .2, 1) both; }
+
+  .button { transition: background .2s, color .2s, transform .2s, box-shadow .2s; }
+  .button:hover { transform: translateY(-2px); box-shadow: 0 12px 22px -14px rgba(208, 38, 45, .8); }
+  .button:active { transform: translateY(0); box-shadow: none; }
+  .app, .plan { transition: translate .35s cubic-bezier(.2, .7, .2, 1), box-shadow .35s; }
+  .app:hover, .plan:hover { translate: 0 -4px; box-shadow: 0 26px 50px -32px rgba(23, 23, 26, .45); }
+  .app-head svg { transition: transform .45s cubic-bezier(.3, 1.6, .5, 1); }
+  .app:hover .app-head svg { transform: rotate(-8deg) scale(1.06); }
+  .principle { transition: border-color .3s; }
+  .principle:hover { border-top-color: var(--red-bright); }
+  .bar div { animation: progress 7s ease-in-out infinite alternate; }
+  .chip.running::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 6px;
+    border-radius: 50%; background: #1A4FAF; vertical-align: 1px; animation: ping 1.4s ease-out infinite; }
+
+  .motion :is(.section-head, .app, .plan, .principle, .story, .contact, .mock .row) {
+    opacity: 0; transform: translateY(26px);
+    transition: opacity .7s cubic-bezier(.2, .7, .2, 1) var(--d, 0s),
+      transform .7s cubic-bezier(.2, .7, .2, 1) var(--d, 0s), translate .35s cubic-bezier(.2, .7, .2, 1),
+      box-shadow .35s, border-color .3s; }
+  .motion :is(.section-head, .app, .plan, .principle, .story, .contact, .mock .row).in {
+    opacity: 1; transform: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    html { scroll-behavior: auto; }
+  }
   .doc { background: #fff; border: 1px solid var(--line); border-radius: 16px;
     padding: 32px; margin: 8px 0 48px; overflow-wrap: break-word; }
   .doc h1 { margin: 0 0 4px; font-size: 30px; letter-spacing: -0.5px; line-height: 1.2; }
   .doc h2 { font-size: 19px; margin: 28px 0 8px; }
   .doc li { margin: 6px 0; }
 </style>
+<script>
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('motion');
+  }
+</script>
 </head>
 <body>
 <header>
@@ -190,6 +248,33 @@
     <span>Labuyo · <a href="mailto:support@labuyo.app">support@labuyo.app</a> · <a href="/pricing/">Pricing</a> · <a href="/chilicompass/">ChiliCompass</a> · <a href="/export-sales-navigator-leads/">Sales Navigator export</a> · <a href="/apollo-export-more-than-2500-leads/">Export over 2,500</a> · <a href="/apollo-scraper-alternatives/">Alternatives</a> · <a href="/terms/">Terms</a> · <a href="/privacy/">Privacy</a> · <a href="/refunds/">Refunds</a></span>
   </div>
 </footer>
+<script>
+  (function () {
+    var root = document.documentElement;
+    if (!root.classList.contains('motion')) return;
+    var items = document.querySelectorAll(
+      '.section-head, .app, .plan, .principle, .story, .contact, .mock .row');
+    var seen = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('in');
+        seen.unobserve(entry.target);
+      });
+    }, { rootMargin: '0px 0px -40px 0px', threshold: 0 });
+    items.forEach(function (el) {
+      var row = el.parentElement.querySelectorAll(':scope > .' + el.classList[0]);
+      var place = Array.prototype.indexOf.call(row, el);
+      var base = el.classList.contains('row') ? 0.25 : 0;
+      el.style.setProperty('--d', (base + Math.max(place, 0) * 0.09).toFixed(2) + 's');
+      seen.observe(el);
+    });
+    // If the observer never fires (an old or unusual browser), show everything rather than hide it.
+    setTimeout(function () {
+      if (document.querySelector('.in')) return;
+      items.forEach(function (el) { el.classList.add('in'); });
+    }, 3000);
+  })();
+</script>
 <!-- Cloudflare Web Analytics: no cookies; see the privacy policy, section 12 --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "845c52b935d14131b5dbf857398b2382"}'></script>
 </body>
 </html>

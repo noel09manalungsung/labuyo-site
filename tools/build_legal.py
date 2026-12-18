@@ -159,6 +159,10 @@ def between(text, start, end):
 def write_page(template, folder, title, description, extra_style, main_html, *,
                image='og.png', head_extra='', og_type='website'):
     style = between(template, '<style>', '</style>').replace('</style>', extra_style + '</style>')
+    # The home page's motion scripts: one in the head sets the 'motion' class, one at the end
+    # reveals blocks on scroll. Copied so every built page moves the same way.
+    motion_head = '\n' + between(template, "<script>\n  if ('IntersectionObserver'", '</script>')
+    motion_body = between(template, '<script>\n  (function () {', '</script>') + '\n'
     url = f'https://labuyo.app/{folder}/'
     page = f'''<!doctype html>
 <html lang="en">
@@ -176,13 +180,13 @@ def write_page(template, folder, title, description, extra_style, main_html, *,
 <meta property="og:image" content="https://labuyo.app/{image}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-{head_extra}{style}
+{head_extra}{style}{motion_head}
 </head>
 <body>
 {between(template, '<header>', '</header>')}
 {main_html.strip()}
 {between(template, '<footer>', '</footer>')}
-{BEACON}</body>
+{motion_body}{BEACON}</body>
 </html>
 '''
     os.makedirs(f'{SITE}/{folder}', exist_ok=True)
