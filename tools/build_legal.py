@@ -228,8 +228,8 @@ def main():
         image = 'og-chilicompass.png' if docs == CHILI_DOCS else 'og.png'
         write_page(template, folder, title, description, DOC_STYLE, article, image=image)
     write_page(template, 'pricing', 'SpiceStack pricing',
-               'SpiceStack is free for 100 leads a day. Pro has no daily limit: $19 a month or '
-               '$190 a year, with a 14-day money-back guarantee.',
+               'SpiceStack is free for 100 leads a day. Pro has no daily limit: $9 a month or '
+               '$69 a year, with a 14-day money-back guarantee.',
                PRICING_STYLE, read(SITE + '/tools/pricing-body.html'))
     write_page(template, 'chilicompass', 'ChiliCompass: export Sales Navigator searches to a file',
                CHILI_DESCRIPTION, PRICING_STYLE + PRODUCT_STYLE,
