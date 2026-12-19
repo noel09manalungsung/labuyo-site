@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sales Navigator Boolean search builder (free) · Labuyo</title>
+<meta name="description" content="Free tool: type job titles, must-have words and words to leave out, and get a Boolean search ready to paste into Sales Navigator. Runs in your browser.">
+<link rel="canonical" href="https://labuyo.app/sales-navigator-boolean-search-builder/">
+<meta property="og:title" content="Sales Navigator Boolean search builder">
+<meta property="og:description" content="Free tool: type job titles, must-have words and words to leave out, and get a Boolean search ready to paste into Sales Navigator. Runs in your browser.">
+<meta property="og:url" content="https://labuyo.app/sales-navigator-boolean-search-builder/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Labuyo">
+<meta property="og:image" content="https://labuyo.app/og-chilicompass.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Sales Navigator Boolean search builder",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any (web browser)",
+  "description": "Free tool: type job titles, must-have words and words to leave out, and get a Boolean search ready to paste into Sales Navigator. Runs in your browser.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Labuyo",
+    "url": "https://labuyo.app/"
+  },
+  "url": "https://labuyo.app/sales-navigator-boolean-search-builder/"
+}
+</script>
+<style>
+  :root { --red: #D0262D; --red-dark: #A91D23; --red-bright: #F0444B; --tint: #FDECEC;
+    --ink: #17171A; --muted: #55555C; --ground: #F6F6F7; --line: #ECECEF; --green: #2F8A3E; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--ink); background: #fff; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  a { color: var(--red-dark); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  header { padding: 20px 0; }
+  header .wrap, .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 22px;
+    letter-spacing: -0.3px; color: var(--ink); text-decoration: none; }
+  .nav a { color: var(--muted); text-decoration: none; font-size: 15px; font-weight: 500; }
+  .nav a:hover { color: var(--ink); }
+  .nav { gap: 24px; }
+
+  .hero { padding: 56px 0 72px; }
+  .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 48px; align-items: center; }
+  .eyebrow { display: inline-block; background: var(--tint); color: var(--red-dark); font-weight: 600;
+    font-size: 13px; padding: 5px 12px; border-radius: 999px; margin-bottom: 18px; }
+  h1 { font-size: 54px; line-height: 1.05; letter-spacing: -1.6px; margin: 0 0 18px; }
+  h1 em { font-style: normal; color: var(--red); }
+  .lead { font-size: 19px; color: var(--muted); margin: 0 0 28px; max-width: 560px; }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .button { display: inline-block; background: var(--red); color: #fff; text-decoration: none;
+    font-weight: 600; font-size: 15px; padding: 13px 22px; border-radius: 10px; }
+  .button:hover { background: var(--red-dark); }
+  .button.ghost { background: #fff; color: var(--red-dark); border: 1px solid #F3C2C4; padding: 12px 21px; }
+  .button.ghost:hover { background: var(--tint); }
+  .hero-art { position: relative; display: grid; place-items: center; aspect-ratio: 1; max-width: 400px;
+    justify-self: center; width: 100%; }
+  .hero-art::before { content: ""; position: absolute; inset: 6%; border-radius: 50%;
+    background: radial-gradient(circle at 40% 35%, #FFF4F4 0%, var(--tint) 55%, #F9D7D8 100%); }
+  .hero-art svg { position: relative; width: 72%; height: auto; }
+
+  section.band { padding: 80px 0; }
+  section.band.grey { background: var(--ground); }
+  .section-head { max-width: 640px; margin-bottom: 36px; }
+  .section-head h2 { font-size: 34px; letter-spacing: -0.8px; line-height: 1.15; margin: 0 0 10px; }
+  .section-head p { color: var(--muted); font-size: 17px; margin: 0; }
+
+  .app { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; background: #fff;
+    border: 1px solid var(--line); border-radius: 20px; padding: 36px; align-items: center; }
+  .app-head { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+  .app-head h3 { margin: 0; font-size: 26px; letter-spacing: -0.4px; }
+  .app-head span { color: var(--muted); font-size: 14px; }
+  .app p { margin: 0 0 14px; }
+  .checks { list-style: none; padding: 0; margin: 0 0 22px; }
+  .checks li { position: relative; padding-left: 28px; margin: 8px 0; }
+  .checks li::before { content: ""; position: absolute; left: 0; top: 4px; width: 18px; height: 18px;
+    border-radius: 50%; background: var(--tint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.5l2.5 2.5L13 6.5' fill='none' stroke='%23A91D23' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat; }
+  .note { color: var(--muted); font-size: 13px; margin: 16px 0 0; }
+
+  .mock { background: var(--ground); border: 1px solid var(--line); border-radius: 14px; padding: 18px;
+    font-size: 13px; box-shadow: 0 18px 40px -24px rgba(23, 23, 26, .35); }
+  .mock-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .mock-top strong { font-size: 14px; }
+  .dots { display: flex; gap: 5px; }
+  .dots i { width: 8px; height: 8px; border-radius: 50%; background: #D9D9DE; display: block; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #fff;
+    border: 1px solid var(--line); border-radius: 10px; padding: 11px 12px; margin-top: 8px; }
+  .row .name { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .row .meta { color: var(--muted); font-size: 12px; }
+  .chip { font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+  .chip.done { background: #DCFCE7; color: #166534; }
+  .chip.running { background: #E8F0FE; color: #1A4FAF; }
+  .bar { height: 5px; background: var(--line); border-radius: 999px; margin-top: 7px; overflow: hidden; }
+  .bar div { height: 100%; width: 62%; background: var(--red); }
+
+  .plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; max-width: 760px; }
+  .plan { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 26px; }
+  .plan.pro { border-color: #F3C2C4; box-shadow: 0 0 0 3px var(--tint); }
+  .plan h3 { margin: 0 0 6px; font-size: 17px; }
+  .plan .price { font-size: 34px; font-weight: 800; letter-spacing: -0.8px; }
+  .plan .price small { font-size: 15px; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+  .plan ul { padding-left: 18px; margin: 14px 0 0; color: var(--muted); }
+  .plan li { margin: 5px 0; }
+
+  .principles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .principle { border-top: 3px solid var(--red); padding-top: 16px; }
+  .principle h3 { margin: 0 0 6px; font-size: 18px; }
+  .principle p { margin: 0; color: var(--muted); }
+
+  .story { display: grid; grid-template-columns: auto 1fr; gap: 36px; align-items: center; }
+  .story svg { width: 140px; height: auto; }
+  .story h2 { font-size: 30px; letter-spacing: -0.6px; margin: 0 0 10px; }
+  .story p { margin: 0 0 10px; color: var(--muted); font-size: 17px; max-width: 640px; }
+
+  .contact { background: var(--ink); color: #fff; border-radius: 20px; padding: 44px;
+    display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  .contact h2 { margin: 0 0 6px; font-size: 28px; letter-spacing: -0.5px; }
+  .contact p { margin: 0; color: #C8C8CE; }
+  .contact .button { background: var(--red-bright); color: var(--ink); }
+  .contact .button:hover { background: #fff; }
+
+  footer { border-top: 1px solid var(--line); padding: 26px 0 40px; color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+  @media (max-width: 860px) {
+    h1 { font-size: 40px; letter-spacing: -1px; }
+    .hero { padding: 24px 0 48px; }
+    .hero .wrap, .app, .story { grid-template-columns: minmax(0, 1fr); }
+    .hero-art { max-width: 260px; order: -1; }
+    .principles, .plans { grid-template-columns: minmax(0, 1fr); }
+    .app, .contact { padding: 26px; }
+    .nav a.hide-sm { display: none; }
+    .story svg { width: 96px; }
+    section.band { padding: 56px 0; }
+  }
+  .doc { background: #fff; border: 1px solid var(--line); border-radius: 16px;
+    padding: 32px; margin: 8px 0 48px; overflow-wrap: break-word; }
+  .doc h1 { margin: 0 0 4px; font-size: 30px; letter-spacing: -0.5px; line-height: 1.2; }
+  .doc h2 { font-size: 19px; margin: 28px 0 8px; }
+  .doc li { margin: 6px 0; }
+  .doc h2 { font-size: 22px; margin: 34px 0 10px; letter-spacing: -0.3px; }
+  .doc h3 { font-size: 17px; margin: 22px 0 6px; }
+  .doc .lead { font-size: 18px; margin: 10px 0 22px; max-width: none; }
+  .doc ol li, .doc ul li { margin: 8px 0; }
+  .doc .callout { background: var(--tint); border-radius: 12px; padding: 16px 18px; margin: 18px 0; }
+  .doc .warn { background: var(--ground); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin: 18px 0; }
+  .doc .cta { display: flex; gap: 12px; flex-wrap: wrap; margin: 22px 0 6px; }
+  .doc table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 15px; }
+  .doc th, .doc td { text-align: left; border-bottom: 1px solid var(--line); padding: 9px 8px; vertical-align: top; }
+  .doc th { color: var(--muted); font-weight: 600; }
+  .doc code { background: var(--ground); padding: 1px 6px; border-radius: 6px; font-size: 14px; }
+  .tool { background: var(--ground); border: 1px solid var(--line); border-radius: 12px; padding: 18px; margin: 18px 0; }
+  .tool textarea { display: block; width: 100%; margin-top: 8px; font: 14px/1.45 ui-monospace, Menlo, monospace;
+    padding: 10px 12px; border: 1px solid #D9D9DE; border-radius: 10px; resize: vertical; }
+  .tool textarea:focus { outline: 2px solid var(--red); outline-offset: 1px; }
+  .tool .button { border: 0; cursor: pointer; font-family: inherit; }
+  button.split { font: inherit; font-size: 14px; background: #fff; color: var(--red-dark);
+    border: 1px solid #F3C2C4; border-radius: 8px; padding: 4px 12px; cursor: pointer; }
+  button.split:hover { background: var(--tint); }
+  .muted-sm { color: var(--muted); font-size: 13px; font-weight: 400; }
+  .presets { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .grid3 label, .out-label { font-weight: 600; font-size: 14px; display: block; }
+  .target { border: 0; padding: 0; margin: 14px 0 6px; display: flex; gap: 18px; flex-wrap: wrap; }
+  .target legend { font-weight: 600; font-size: 14px; padding: 0; margin-bottom: 6px; }
+  .target label { font-size: 15px; display: flex; gap: 6px; align-items: center; }
+  .out-label { margin-top: 10px; }
+  #output { background: #fff; font-weight: 600; }
+  .out-row { display: flex; align-items: center; gap: 14px; margin-top: 10px; }
+  .out-row .button:disabled { opacity: .45; cursor: not-allowed; }
+  .hints { margin: 10px 0 0; padding-left: 18px; color: var(--red-dark); font-size: 14px; }
+  .hints:empty { display: none; }
+  @media (max-width: 860px) { .grid3 { grid-template-columns: minmax(0, 1fr); } }
+  .how { margin: 0 0 10px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">
+      <svg width="36" height="36" viewBox="0 0 64 64" aria-hidden="true"><path d="M24.5 44C23.5 32 27 19 36.5 7.5c3 9.5 4.5 22.5 3 35.5-.5 4.5-4 7-7.5 7s-7-2-7.5-6z" fill="#D0262D"/><path d="M22 47c2-2.5 4.5-2.5 6-.5 1.5-2.5 6.5-2.5 8 0 1.5-2 4-2 6 .5-1.5 5.5-18.5 5.5-20 0z" fill="#2F8A3E"/><path d="M32 51.5c.4 3.5-1 7-4.5 9.5" fill="none" stroke="#2F8A3E" stroke-width="3" stroke-linecap="round"/></svg>
+      Labuyo
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="/#apps">Apps</a>
+      <a href="/pricing/">Pricing</a>
+      <a href="/#about" class="hide-sm">About</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap" style="background:var(--ground);border-radius:20px;padding-top:24px;padding-bottom:8px">
+<article class="doc">
+<h1>Sales Navigator Boolean search builder</h1>
+<p class="lead">Type the job titles you want, the words a profile must also have and the ones to leave out. The builder writes the Boolean search to paste into Sales Navigator's Keywords or Current job title filter. It runs in your browser and sends nothing anywhere.</p>
+
+<div class="tool" id="builder">
+  <div class="presets" role="group" aria-label="Examples">
+    <span class="muted-sm">Start from an example:</span>
+    <button type="button" class="split" data-preset="procurement">Procurement heads</button>
+    <button type="button" class="split" data-preset="sales">Sales leaders</button>
+    <button type="button" class="split" data-preset="engineering">Engineering managers</button>
+    <button type="button" class="split" data-preset="clear">Clear</button>
+  </div>
+  <p class="muted-sm how">One per line, or separated by commas. Titles are joined with OR, "Must also have" with AND, "Leave out" with NOT.</p>
+  <div class="grid3">
+    <label>Any of these titles
+      <textarea id="anyOf" rows="6" spellcheck="false" placeholder="Head of Procurement&#10;Procurement Manager&#10;Purchasing Director"></textarea></label>
+    <label>Must also have
+      <textarea id="allOf" rows="6" spellcheck="false" placeholder="construction"></textarea></label>
+    <label>Leave out
+      <textarea id="noneOf" rows="6" spellcheck="false" placeholder="assistant&#10;intern&#10;student"></textarea></label>
+  </div>
+  <fieldset class="target">
+    <legend>Where you will paste it</legend>
+    <label><input type="radio" name="target" value="title" checked> Current job title</label>
+    <label><input type="radio" name="target" value="keywords"> Keywords</label>
+  </fieldset>
+  <label class="out-label" for="output">Your Boolean search</label>
+  <textarea id="output" rows="4" readonly spellcheck="false"></textarea>
+  <div class="out-row">
+    <button type="button" class="button" id="copy">Copy</button>
+    <span id="count" class="muted-sm" aria-live="polite"></span>
+  </div>
+  <ul id="hints" class="hints" aria-live="polite"></ul>
+</div>
+
+<h2>How Boolean search works in Sales Navigator</h2>
+<div style="overflow-x:auto">
+<table>
+  <thead><tr><th>Write</th><th>It finds</th><th>Example</th></tr></thead>
+  <tbody>
+    <tr><td><code>"..."</code></td><td>The exact phrase, words in that order</td><td><code>"head of procurement"</code></td></tr>
+    <tr><td><code>OR</code></td><td>Either word or phrase</td><td><code>"procurement manager" OR "purchasing manager"</code></td></tr>
+    <tr><td><code>AND</code></td><td>Both must appear</td><td><code>procurement AND construction</code></td></tr>
+    <tr><td><code>NOT</code></td><td>Leaves out profiles with the word</td><td><code>manager NOT assistant</code></td></tr>
+    <tr><td><code>( )</code></td><td>Groups terms, read first</td><td><code>(buyer OR procurement) AND director</code></td></tr>
+  </tbody>
+</table>
+</div>
+<p>LinkedIn reads quotes first, then parentheses, then NOT, AND and OR. Words written next to each other with no operator are read as AND. Boolean works in the Keywords, Current job title and Company fields. The builder follows LinkedIn's rules:</p>
+<ul id="rules">
+  <li>AND, OR and NOT in capital letters, as LinkedIn requires.</li>
+  <li>Straight double quotes for phrases. Curly quotes, as some phones and word processors type them, do not work, so the builder changes them.</li>
+  <li>No <code>*</code> wildcard, and no <code>+</code> or <code>-</code>: LinkedIn does not support them. Use AND and NOT instead.</li>
+  <li>About 15 operators at most in one field, LinkedIn says. The builder counts them and warns you above that.</li>
+  <li>Parentheses around the OR group, so "Must also have" and "Leave out" apply to every title in it.</li>
+</ul>
+
+<h2>Which filter to paste it into</h2>
+<p><strong>Current job title</strong> matches only the title a person holds now. It gives tighter lists: "Head of Procurement" there will not find someone who mentions procurement in an old job. <strong>Keywords</strong> searches the whole profile, so it finds more people and more noise. Start with Current job title; use Keywords for skills or industries that are not in titles.</p>
+
+<h2>When the search finds more than you can use</h2>
+<p>A lead search shows at most 2,500 results, 25 a page. Add a "Must also have" word, a location, a company size or a seniority filter until the count fits. Then save the list to a file with <a href="/chilicompass/">ChiliCompass</a>, our free Chrome extension: it saves what the search shows as CSV, Excel or JSON, up to 2,500 rows a day. <a href="/export-sales-navigator-leads/">How exporting Sales Navigator leads works</a>.</p>
+
+<div class="cta">
+  <a class="button" href="/chilicompass/">Get ChiliCompass, free</a>
+  <a class="button ghost" href="/export-sales-navigator-leads/">Read the export guide</a>
+</div>
+<div class="warn">LinkedIn's User Agreement limits automated collection. This page only writes text for you to paste; it does not open LinkedIn or read anything from it. Labuyo is not affiliated with, endorsed by or connected to LinkedIn.</div>
+<p class="note">Questions? Write to <a href="mailto:support@labuyo.app">support@labuyo.app</a>.</p>
+</article>
+
+<script>
+(function () {
+  var PRESETS = {
+    procurement: {
+      anyOf: 'Head of Procurement\nProcurement Manager\nProcurement Director\nPurchasing Manager\nChief Procurement Officer',
+      allOf: '', noneOf: 'assistant\nintern\ntrainee' },
+    sales: {
+      anyOf: 'Head of Sales\nSales Director\nVP Sales\nChief Revenue Officer\nCommercial Director',
+      allOf: '', noneOf: 'assistant\nintern\nrecruiter' },
+    engineering: {
+      anyOf: 'Engineering Manager\nHead of Engineering\nVP Engineering\nDirector of Engineering',
+      allOf: '', noneOf: 'intern\nstudent\nrecruiter' },
+    clear: { anyOf: '', allOf: '', noneOf: '' }
+  };
+  var OPERATORS = /^(AND|OR|NOT)$/i;
+  var $ = function (id) { return document.getElementById(id); };
+
+  function lines(id) {
+    return $(id).value.split(/\n|,|;/).map(function (s) { return s.trim(); })
+      .filter(function (s) { return s !== ''; });
+  }
+
+  // Straight quotes, no operator symbols, no wildcards: what Sales Navigator accepts.
+  function clean(term) {
+    return term.replace(/[\u201C\u201D\u201E\u00AB\u00BB"]/g, '').replace(/[*+]/g, '')
+      .replace(/^-+/, '').replace(/[()]/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+
+  function quote(term) {
+    var t = clean(term);
+    if (t === '') return '';
+    return /\s/.test(t) || OPERATORS.test(t) ? '"' + t + '"' : t;
+  }
+
+  function unique(list) {
+    var seen = {};
+    return list.filter(function (t) {
+      var key = t.toLowerCase();
+      if (t === '' || seen[key]) return false;
+      seen[key] = true;
+      return true;
+    });
+  }
+
+  function build() {
+    var anyOf = unique(lines('anyOf').map(quote));
+    var allOf = unique(lines('allOf').map(quote));
+    var noneOf = unique(lines('noneOf').map(quote));
+    var parts = [];
+    if (anyOf.length === 1) parts.push(anyOf[0]);
+    if (anyOf.length > 1) {
+      var group = anyOf.join(' OR ');
+      parts.push(allOf.length || noneOf.length ? '(' + group + ')' : group);
+    }
+    allOf.forEach(function (t) { parts.push(t); });
+    var text = parts.join(' AND ');
+    noneOf.forEach(function (t) { text += (text === '' ? 'NOT ' : ' NOT ') + t; });
+    return { text: text, raw: lines('anyOf').concat(lines('allOf'), lines('noneOf')),
+      anyCount: anyOf.length, allCount: allOf.length, noneCount: noneOf.length };
+  }
+
+  function hintsFor(result) {
+    var target = document.querySelector('input[name=target]:checked').value;
+    var hints = [];
+    if (result.text === '') hints.push('Add at least one title or word.');
+    if (result.anyCount === 0 && result.allCount === 0 && result.noneCount > 0) {
+      hints.push('A search of only NOT terms finds almost everyone. Add a title or word to look for.');
+    }
+    if (result.raw.some(function (t) { return /[\u201C\u201D*+]/.test(t); })) {
+      hints.push('Curly quotes, * and + were removed: Sales Navigator does not read them.');
+    }
+    if (result.raw.some(function (t) { return /^(and|or|not)$/i.test(t.trim()); })) {
+      hints.push('A line that is only AND, OR or NOT was put in quotes so it is searched as a word.');
+    }
+    if (target === 'title' && result.allCount > 2) {
+      hints.push('Several AND words in Current job title rarely match one title. Try Keywords for them.');
+    }
+    var ops = (result.text.match(/\b(AND|OR|NOT)\b/g) || []).length;
+    if (ops > 15) {
+      hints.push(ops + ' operators: LinkedIn handles about 15 in one field. Move some titles to a second search, or put the Leave out words in Keywords.');
+    }
+    return hints;
+  }
+
+  function render() {
+    var result = build();
+    $('output').value = result.text;
+    var ops = (result.text.match(/\b(AND|OR|NOT)\b/g) || []).length;
+    $('count').textContent = result.text === '' ? '' : ops + ' operators · ' + result.text.length + ' characters';
+    var list = $('hints');
+    list.textContent = '';
+    hintsFor(result).forEach(function (h) {
+      var li = document.createElement('li');
+      li.textContent = h;
+      list.appendChild(li);
+    });
+    $('copy').disabled = result.text === '';
+  }
+
+  ['anyOf', 'allOf', 'noneOf'].forEach(function (id) { $(id).addEventListener('input', render); });
+  document.querySelectorAll('input[name=target]').forEach(function (r) {
+    r.addEventListener('change', render);
+  });
+  document.querySelectorAll('[data-preset]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var p = PRESETS[b.getAttribute('data-preset')];
+      $('anyOf').value = p.anyOf; $('allOf').value = p.allOf; $('noneOf').value = p.noneOf;
+      render();
+    });
+  });
+  $('copy').addEventListener('click', function () {
+    var done = function () {
+      $('copy').textContent = 'Copied';
+      setTimeout(function () { $('copy').textContent = 'Copy'; }, 1500);
+    };
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText($('output').value).then(done, function () {
+        $('output').select();
+      });
+    } else {
+      $('output').select();
+    }
+  });
+  PRESETS.start = PRESETS.procurement;
+  $('anyOf').value = PRESETS.start.anyOf;
+  $('noneOf').value = PRESETS.start.noneOf;
+  render();
+})();
+</script>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Noel Manalungsung, trading as Labuyo</span>
+    <span>Labuyo · <a href="mailto:support@labuyo.app">support@labuyo.app</a> · <a href="/pricing/">Pricing</a> · <a href="/chilicompass/">ChiliCompass</a> · <a href="/export-sales-navigator-leads/">Sales Navigator export</a> · <a href="/apollo-export-more-than-2500-leads/">Export over 2,500</a> · <a href="/apollo-scraper-alternatives/">Alternatives</a> · <a href="/terms/">Terms</a> · <a href="/privacy/">Privacy</a> · <a href="/refunds/">Refunds</a></span>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics: no cookies; see the privacy policy, section 12 --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "845c52b935d14131b5dbf857398b2382"}'></script>
+</body>
+</html>
