@@ -74,6 +74,19 @@ CHILI_LD = '''<script type="application/ld+json">
   "publisher": { "@type": "Organization", "@id": "https://labuyo.app/#organization", "name": "Labuyo", "url": "https://labuyo.app/" }
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "ChiliCompass: export Sales Navigator leads to CSV or Excel",
+  "description": "A 40-second demo with sample data: start a ChiliCompass export on a Sales Navigator lead search, watch it page through at a steady pace, and open the file.",
+  "thumbnailUrl": "https://labuyo.app/media/chilicompass-demo.jpg",
+  "contentUrl": "https://labuyo.app/media/chilicompass-demo.mp4",
+  "uploadDate": "2026-12-20",
+  "duration": "PT41S",
+  "publisher": { "@type": "Organization", "@id": "https://labuyo.app/#organization", "name": "Labuyo", "url": "https://labuyo.app/" }
+}
+</script>
 '''
 
 ARTICLE_STYLE = '''  .doc h2 { font-size: 22px; margin: 34px 0 10px; letter-spacing: -0.3px; }

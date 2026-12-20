@@ -28,6 +28,19 @@
   "publisher": { "@type": "Organization", "@id": "https://labuyo.app/#organization", "name": "Labuyo", "url": "https://labuyo.app/" }
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "ChiliCompass: export Sales Navigator leads to CSV or Excel",
+  "description": "A 40-second demo with sample data: start a ChiliCompass export on a Sales Navigator lead search, watch it page through at a steady pace, and open the file.",
+  "thumbnailUrl": "https://labuyo.app/media/chilicompass-demo.jpg",
+  "contentUrl": "https://labuyo.app/media/chilicompass-demo.mp4",
+  "uploadDate": "2026-12-20",
+  "duration": "PT41S",
+  "publisher": { "@type": "Organization", "@id": "https://labuyo.app/#organization", "name": "Labuyo", "url": "https://labuyo.app/" }
+}
+</script>
 <style>
   :root { --red: #D0262D; --red-dark: #A91D23; --red-bright: #F0444B; --tint: #FDECEC;
     --ink: #17171A; --muted: #55555C; --ground: #F6F6F7; --line: #ECECEF; --green: #2F8A3E; }
@@ -88,6 +101,11 @@
   .mock-top strong { font-size: 14px; }
   .dots { display: flex; gap: 5px; }
   .dots i { width: 8px; height: 8px; border-radius: 50%; background: #D9D9DE; display: block; }
+  .videos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .video { margin: 0; }
+  .video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--ground);
+    border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 18px 40px -24px rgba(23, 23, 26, .35); }
+  .video figcaption { color: var(--muted); font-size: 14px; margin-top: 10px; }
   .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #fff;
     border: 1px solid var(--line); border-radius: 10px; padding: 11px 12px; margin-top: 8px; }
   .row .name { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -133,7 +151,7 @@
     .hero { padding: 24px 0 48px; }
     .hero .wrap, .app, .story { grid-template-columns: minmax(0, 1fr); }
     .hero-art { max-width: 260px; order: -1; }
-    .principles, .plans { grid-template-columns: minmax(0, 1fr); }
+    .principles, .plans, .videos { grid-template-columns: minmax(0, 1fr); }
     .app, .contact { padding: 26px; }
     .nav a.hide-sm { display: none; }
     .story svg { width: 96px; }
@@ -310,6 +328,15 @@
       <div class="section-head">
         <h2>How it works</h2>
       </div>
+      <figure class="video" style="margin-bottom:28px">
+        <video controls preload="none" playsinline width="1280" height="720"
+          poster="/media/chilicompass-demo.jpg"
+          aria-label="ChiliCompass demo: exporting a Sales Navigator lead search to a file">
+          <source src="/media/chilicompass-demo.mp4" type="video/mp4">
+        </video>
+        <figcaption>40 seconds, with sample data: start an export, watch it page through the
+          search at a steady pace, open the file.</figcaption>
+      </figure>
       <ol class="steps">
         <li>Open a lead search, an account search or a lead list in Sales Navigator.</li>
         <li>Open the ChiliCompass box at the bottom right of the page and press Start.</li>
